@@ -40,16 +40,46 @@ body{margin:0;font-family:Arial,sans-serif;background:#0e1621;color:white;overfl
 .input-area input[type="text"]{flex:1;padding:10px;border-radius:20px;border:none;background:#242f3d;color:white;}
 .input-area button{padding:10px 16px;border:none;border-radius:50%;background:#2b5278;color:white;cursor:pointer;}
 input[type="file"]{display:none;}
-#profileModal{position:fixed;inset:0;display:none;justify-content:center;align-items:center;z-index:20;}
-#profileModal .modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.6);}
-#profileModal .modal-content{position:relative;background:#17212b;padding:20px;border-radius:10px;width:300px;text-align:center;z-index:21;}
-#profileModal .avatar{width:100px;height:100px;border-radius:50%;background:#3a5f8c;display:flex;align-items:center;justify-content:center;font-size:36px;margin:auto;background-size:cover;background-position:center;}
-#profileModal .modal-header{display:flex;justify-content:flex-end;align-items:center;}
-#profileModal .modal-close{font-size:24px;cursor:pointer;}
-#profileModal .modal-body{margin-top:10px;}
-#profileModal .modal-body div{margin-bottom:10px;}
-#profileModal .modal-body input{width:100%;padding:5px;border-radius:5px;border:none;background:#242f3d;color:white;}
+#profileModal, #giftUserModal, #giftSelectModal, #loginHistoryModal, #myStarsModal{position:fixed;inset:0;display:none;justify-content:center;align-items:center;z-index:20;}
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.6);}
+.modal-content{
+    position:relative;
+    background:#17212b;
+    padding:30px;
+    border-radius:10px;
+    width:400px;
+    max-width:90%;
+    max-height:90vh;
+    text-align:center;
+    z-index:21;
+    overflow-y:auto;
+}
+.modal-content .avatar{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    background:#3a5f8c;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:48px;
+    margin-bottom:15px;
+    background-size:cover;
+    background-position:center;
+}
+.modal-header{display:flex;justify-content:flex-end;align-items:center;}
+.modal-close{font-size:24px;cursor:pointer;}
+.modal-body{margin-top:10px;}
+.modal-body div{margin-bottom:10px;}
+.modal-body input{width:100%;padding:5px;border-radius:5px;border:none;background:#242f3d;color:white;}
 #saveProfile{padding:8px 16px;background:#2b5278;color:white;border:none;border-radius:5px;cursor:pointer;margin-top:5px;}
+.user-list{max-height:300px;overflow-y:auto;text-align:left;}
+.user-item{padding:8px;cursor:pointer;border-bottom:1px solid #22303f;}
+.user-item:hover{background:#2b5278;}
+.gift-item{padding:10px;margin:5px;cursor:pointer;background:#2b5278;border-radius:5px;}
+.gift-item:hover{background:#2a3f5d;}
+#messageUserBtn{margin-top:10px;padding:6px 12px;background:#2b5278;color:white;border:none;border-radius:5px;cursor:pointer;}
+#myStarsModal .modal-content button,#giftSelectModal .modal-content button{padding:10px 20px;border:none;border-radius:5px;background:#2b5278;color:white;margin-top:15px;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -63,9 +93,11 @@ input[type="file"]{display:none;}
     <div style="opacity:.6" id="menuUsername"></div>
   </div>
   <div class="tg-item" id="profileBtn">Мой профиль</div>
+  <div class="tg-item" id="myStarsBtn">Мои звезды</div>
   <div class="tg-item" id="premiumBtn">Премиум</div>
   <div id="archiveTabBtn">Архив</div>
   <div id="logoutBtn">Выйти из аккаунта</div>
+  <div id="loginHistoryBtn" class="tg-item" style="display:none;">Просмотр входов</div>
 </div>
 
 <div class="container">
@@ -96,7 +128,8 @@ input[type="file"]{display:none;}
 </div>
 </div>
 
-<div id="profileModal">
+<!-- ПРОФИЛЬ -->
+<div id="profileModal" class="modal">
   <div class="modal-bg"></div>
   <div class="modal-content">
     <div class="modal-header">
@@ -104,10 +137,11 @@ input[type="file"]{display:none;}
     </div>
     <div class="modal-body">
       <div id="viewProfileFields">
-        <div id="modalAvatar" class="avatar" style="margin-bottom:10px;"></div>
+        <div id="modalAvatar" class="avatar"></div>
         <div id="modalName" style="font-weight:bold;font-size:18px;"></div>
         <div id="modalStatus" style="color:#a0a0a0;font-size:14px;">был(a) недавно</div>
         <div id="modalUsername" style="color:#6f6f6f;font-size:14px;"></div>
+        <button id="messageUserBtn">Написать</button>
       </div>
       <div id="editProfileFields" style="display:none;text-align:center;">
         <div style="margin-bottom:10px;">
@@ -133,17 +167,69 @@ input[type="file"]{display:none;}
   </div>
 </div>
 
+<!-- Модалки подарков, истории и моих звезд -->
+<div id="giftUserModal" class="modal">
+  <div class="modal-bg"></div>
+  <div class="modal-content">
+    <h3>Выберите пользователя</h3>
+    <div class="user-list" id="giftUserList"></div>
+    <button onclick="closeGiftUserModal()">Отмена</button>
+  </div>
+</div>
+
+<div id="giftSelectModal" class="modal">
+  <div class="modal-bg"></div>
+  <div class="modal-content">
+    <h3>Выберите подарок</h3>
+    <div id="giftOptions"></div>
+    <div style="margin-top:10px;">
+      <input type="text" id="giftMessage" placeholder="Сообщение к подарку..." style="width:100%;padding:5px;border-radius:5px;background:#242f3d;color:white;border:none;">
+    </div>
+    <button onclick="closeGiftSelectModal()">Отмена</button>
+  </div>
+</div>
+
+<div id="loginHistoryModal" class="modal">
+  <div class="modal-bg"></div>
+  <div class="modal-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div style="font-weight:bold;">История входов</div>
+      <div id="closeLoginHistory" style="cursor:pointer;font-size:22px;">×</div>
+    </div>
+    <div id="loginHistoryList" style="font-size:14px;opacity:.9;"></div>
+  </div>
+</div>
+
+<div id="myStarsModal" class="modal">
+  <div class="modal-bg"></div>
+  <div class="modal-content">
+    <div style="display:flex;justify-content:flex-end;">
+      <div id="closeStarsModal" style="cursor:pointer;font-size:22px;">×</div>
+    </div>
+    <div style="margin-top:10px;">
+      <div style="font-size:60px;color:#ffd700;">★</div>
+      <div style="margin-top:10px;font-size:20px;">Ваш баланс: <span id="starsBalance">0</span> ⭐</div>
+      <button id="giftBtn">Подарить подарок пользователю</button>
+    </div>
+  </div>
+</div>
+
 <script>
-// ===================== ДАННЫЕ =====================
+// ========== ДАННЫЕ ==========
 let currentUser = JSON.parse(localStorage.getItem("currentUser"));
 if(!currentUser){ window.location.href="auth.html"; }
 let users = JSON.parse(localStorage.getItem("users")||"[]");
 let chats = JSON.parse(localStorage.getItem("chats")||"{}");
 let archivedChats = JSON.parse(localStorage.getItem("archivedChats")||"[]");
+let loginHistory = JSON.parse(localStorage.getItem("loginHistory")||"{}");
 let activeChat = null;
 let currentTab = "chats";
 
-// ===================== ЭЛЕМЕНТЫ =====================
+if(!currentUser.giftsReceived) currentUser.giftsReceived=[];
+users.forEach(u=>{ if(!u.giftsReceived) u.giftsReceived=[]; });
+let starsBalance = currentUser.stars || 1000;
+
+// ========== ЭЛЕМЕНТЫ ==========
 const chatList = document.getElementById("chatList");
 const messageInput = document.getElementById("messageInput");
 const sendBtn = document.getElementById("sendBtn");
@@ -157,18 +243,47 @@ const overlay = document.getElementById("overlay");
 const chatsTab = document.getElementById("chatsTab");
 const archiveTab = document.getElementById("archiveTab");
 const logoutBtn = document.getElementById("logoutBtn");
+const profileBtn = document.getElementById("profileBtn");
+const avatarInput = document.getElementById("avatarInput");
+const loginHistoryBtn = document.getElementById("loginHistoryBtn");
+const loginHistoryModal = document.getElementById("loginHistoryModal");
+const loginHistoryList = document.getElementById("loginHistoryList");
+const closeLoginHistory = document.getElementById("closeLoginHistory");
+const myStarsBtn = document.getElementById("myStarsBtn");
+const myStarsModal = document.getElementById("myStarsModal");
+const closeStarsModal = document.getElementById("closeStarsModal");
+const starsBalanceElem = document.getElementById("starsBalance");
+const giftBtn = document.getElementById("giftBtn");
+const giftUserModal = document.getElementById("giftUserModal");
+const giftUserList = document.getElementById("giftUserList");
+const giftSelectModal = document.getElementById("giftSelectModal");
+const giftOptionsDiv = document.getElementById("giftOptions");
+const giftMessageInput = document.getElementById("giftMessage");
+const searchInput = document.getElementById("searchInput");
 
-// ===================== ФУНКЦИИ =====================
+// ========== ФУНКЦИИ ==========
 function saveChats(){ localStorage.setItem("chats",JSON.stringify(chats)); }
 function saveArchived(){ localStorage.setItem("archivedChats",JSON.stringify(archivedChats)); }
 function saveCurrentUser(){ localStorage.setItem("currentUser",JSON.stringify(currentUser)); }
+function saveUsers(){ localStorage.setItem("users",JSON.stringify(users)); }
+function saveLoginHistory(){ localStorage.setItem("loginHistory",JSON.stringify(loginHistory)); }
 
+function updateMenuUI(){
+  document.getElementById("menuAvatar").style.backgroundImage=currentUser.avatar?`url(${currentUser.avatar})`:"";
+  document.getElementById("menuAvatar").textContent=currentUser.avatar?"":currentUser.firstName[0];
+  document.getElementById("menuNameText").textContent=currentUser.firstName;
+  document.getElementById("menuUsername").textContent="@"+currentUser.username;
+}
+
+// ========== Рендер чатов с поиском ==========
 function renderChatList(){
   chatList.innerHTML="";
   let list = users.filter(u=>{
     if(currentTab==="chats") return !archivedChats.includes(u.username);
     return archivedChats.includes(u.username);
   });
+  const search = searchInput.value.trim().toLowerCase();
+  if(search) list = list.filter(u => u.username.toLowerCase().includes(search) || u.firstName.toLowerCase().includes(search));
   list.forEach(u=>{
     let d=document.createElement("div");
     d.className="chat-item";
@@ -184,12 +299,13 @@ function renderChatList(){
     btn.textContent = currentTab==="chats" ? "В архив" : "Разархивировать";
     btn.onclick=(e)=>{ e.stopPropagation(); toggleArchive(u.username); };
     d.appendChild(btn);
-    d.onclick=()=>{ if(currentTab==="chats") openChat(u.username); else openChat(u.username); };
-    d.querySelector(".avatar").onclick=(e)=>{ e.stopPropagation(); viewProfile(u,false); };
+    d.onclick=()=>{ openChat(u.username); };
+    d.querySelector(".avatar").onclick=(e)=>{ e.stopPropagation(); viewProfile(u,false,true); };
     chatList.appendChild(d);
   });
 }
-
+searchInput.addEventListener("input", renderChatList);
+// ========== ЧАТЫ ==========
 function toggleArchive(username){
   if(archivedChats.includes(username)) archivedChats = archivedChats.filter(u=>u!==username);
   else archivedChats.push(username);
@@ -215,93 +331,218 @@ function renderMessages(){
     div.className="message "+(m.from===currentUser.username?"me":"other");
     if(m.text) div.innerHTML+=m.text;
     if(m.img) div.innerHTML+=`<img src="${m.img}">`;
+    if(m.gift) div.innerHTML+=`<div>🎁 ${m.from} отправил ${m.gift.name}${m.gift.message?': '+m.gift.message:''}</div>`;
     div.innerHTML+=`<div class="time">${m.time}</div>`;
     messages.appendChild(div);
   });
 }
 
-sendBtn.onclick=()=>{ if(messageInput.value){ sendMessage(messageInput.value,null); messageInput.value=""; } };
-messageInput.addEventListener("keydown",(e)=>{ if(e.key==="Enter" && messageInput.value.trim()!==""){ sendMessage(messageInput.value,null); messageInput.value=""; } });
-fileInput.onchange=()=>{
-  let file=fileInput.files[0];
-  if(file){
-    let reader=new FileReader();
-    reader.onload=()=>sendMessage(null,reader.result);
-    reader.readAsDataURL(file);
-  }
-};
-function sendMessage(text,img){
+function sendMessage(text,img,gift){
   if(!activeChat) return;
   let key=[currentUser.username,activeChat].sort().join("_");
   if(!chats[key]) chats[key]=[];
-  chats[key].push({from:currentUser.username,text,img,time:new Date().toLocaleTimeString().slice(0,5)});
+  chats[key].push({from:currentUser.username,text,img,gift,time:new Date().toLocaleTimeString().slice(0,5)});
   saveChats();
   renderMessages();
 }
 
-// ===================== Вкладки =====================
-chatsTab.onclick=()=>{
-  currentTab="chats";
-  chatsTab.classList.add("active");
-  archiveTab.classList.remove("active");
-  renderChatList();
-};
-archiveTab.onclick=()=>{
-  currentTab="archive";
-  archiveTab.classList.add("active");
-  chatsTab.classList.remove("active");
-  renderChatList();
-};
+// ========== ПРОФИЛЬ ==========
+function viewProfile(user,isEdit=false,isOther=false){
+    const modalAvatar = document.getElementById("modalAvatar");
+    const modalName = document.getElementById("modalName");
+    const modalUsername = document.getElementById("modalUsername");
+    const modalStatus = document.getElementById("modalStatus");
+    const messageUserBtn = document.getElementById("messageUserBtn");
 
-// ===================== ПРОФИЛЬ =====================
-profileBtn.onclick=()=>{
-  document.getElementById("editName").value=currentUser.firstName;
-  document.getElementById("editUsername").value=currentUser.username;
-  document.getElementById("editAvatarImg").src=currentUser.avatar||"";
-  profileModal.style.display="flex";
-  document.getElementById("viewProfileFields").style.display="none";
-  document.getElementById("editProfileFields").style.display="block";
-};
-saveProfile.onclick=()=>{
-  currentUser.firstName=document.getElementById("editName").value.trim()||currentUser.firstName;
-  currentUser.username=document.getElementById("editUsername").value.trim()||currentUser.username;
-  currentUser.avatar=document.getElementById("editAvatarImg").src||currentUser.avatar;
-  saveCurrentUser();
-  profileModal.style.display="none";
-  updateMenuUI();
-};
-function viewProfile(user,isEdit=false){
-  modalAvatar.style.backgroundImage=user.avatar?`url(${user.avatar})`:"";
-  modalAvatar.textContent=user.avatar?"":user.firstName[0];
-  if(isEdit){
-    document.getElementById("editProfileFields").style.display="block";
-    document.getElementById("viewProfileFields").style.display="none";
-  }else{
-    modalName.textContent=user.firstName;
-    modalUsername.textContent="@"+user.username;
-    modalStatus.textContent="был(a) недавно";
-    document.getElementById("editProfileFields").style.display="none";
-    document.getElementById("viewProfileFields").style.display="block";
-  }
-  profileModal.style.display="flex";
+    modalAvatar.style.backgroundImage=user.avatar?`url(${user.avatar})`:"";
+    modalAvatar.textContent=user.avatar?"":user.firstName[0];
+
+    if(isEdit){
+        document.getElementById("editProfileFields").style.display="block";
+        document.getElementById("viewProfileFields").style.display="none";
+    } else {
+        modalName.textContent=user.firstName;
+        modalUsername.textContent="@"+user.username;
+        modalStatus.textContent="был(a) недавно";
+        document.getElementById("editProfileFields").style.display="none";
+        document.getElementById("viewProfileFields").style.display="block";
+    }
+
+    // Кнопка "Написать"
+    messageUserBtn.onclick=()=>{
+        openChat(user.username);
+        document.getElementById("profileModal").style.display="none";
+    };
+
+    // Блок подарков
+    let giftsHTML = '<h4>Подарки:</h4>';
+    if(user.giftsReceived && user.giftsReceived.length>0){
+        giftsHTML+='<div style="max-height:200px;overflow-y:auto;text-align:left;">';
+        user.giftsReceived.slice().reverse().forEach(g=>{
+            giftsHTML+=`
+                <div style="padding:5px;margin-bottom:5px;background:#2b5278;border-radius:5px;">
+                    <b>${g.fromName} (@${g.from})</b> подарил ${g.giftName}${g.message?': '+g.message:''} <br>
+                    <span style="font-size:10px;opacity:0.7;">${g.time}</span>
+                </div>
+            `;
+        });
+        giftsHTML+='</div>';
+    } else giftsHTML+='<div>Подарков нет.</div>';
+
+    let existingGiftsDiv = document.getElementById("modalGiftsDiv");
+    if(!existingGiftsDiv){
+        existingGiftsDiv = document.createElement("div");
+        existingGiftsDiv.id="modalGiftsDiv";
+        existingGiftsDiv.style.marginTop="15px";
+        document.getElementById("profileModal").querySelector(".modal-body").appendChild(existingGiftsDiv);
+    }
+    existingGiftsDiv.innerHTML = giftsHTML;
+
+    document.getElementById("profileModal").style.display="flex";
 }
-closeProfile.onclick=()=>profileModal.style.display="none";
-profileModal.querySelector(".modal-bg").onclick=()=>profileModal.style.display="none";
 
-// ===================== МЕНЮ =====================
+// ========== СОБЫТИЯ ==========
+sendBtn.onclick=()=>{ if(messageInput.value){ sendMessage(messageInput.value,null); messageInput.value=""; } };
+messageInput.addEventListener("keydown",(e)=>{ if(e.key==="Enter" && messageInput.value.trim()!==""){ sendMessage(messageInput.value,null); messageInput.value=""; } });
+fileInput.onchange=()=>{ let file=fileInput.files[0]; if(file){ let reader=new FileReader(); reader.onload=()=>sendMessage(null,reader.result); reader.readAsDataURL(file); } };
+
+chatsTab.onclick=()=>{ currentTab="chats"; chatsTab.classList.add("active"); archiveTab.classList.remove("active"); renderChatList(); };
+archiveTab.onclick=()=>{ currentTab="archive"; archiveTab.classList.add("active"); chatsTab.classList.remove("active"); renderChatList(); };
+
+profileBtn.onclick=()=>{ 
+    document.getElementById("editName").value=currentUser.firstName;
+    document.getElementById("editUsername").value=currentUser.username;
+    document.getElementById("editAvatarImg").src=currentUser.avatar||"";
+    document.getElementById("viewProfileFields").style.display="none";
+    document.getElementById("editProfileFields").style.display="block";
+    document.getElementById("profileModal").style.display="flex";
+}
+
+avatarInput.onchange=()=>{ const file=avatarInput.files[0]; if(file){ const reader=new FileReader(); reader.onload=()=>{ document.getElementById("editAvatarImg").src=reader.result; }; reader.readAsDataURL(file); } }
+
+document.getElementById("saveProfile").onclick=()=>{
+    const newName=document.getElementById("editName").value.trim();
+    const newUsername=document.getElementById("editUsername").value.trim();
+    const newAvatar=document.getElementById("editAvatarImg").src;
+    currentUser.firstName=newName||currentUser.firstName;
+    currentUser.username=newUsername||currentUser.username;
+    currentUser.avatar=newAvatar||currentUser.avatar;
+    const idx = users.findIndex(u=>u.email===currentUser.email);
+    if(idx>=0) users[idx]=currentUser;
+    else users.push(currentUser);
+    saveUsers();
+    saveCurrentUser();
+    updateMenuUI();
+    document.getElementById("profileModal").style.display="none";
+    renderChatList();
+}
+
 burgerBtn.onclick=()=>{ tgMenu.classList.add("open"); overlay.style.display="block"; };
 overlay.onclick=()=>{ tgMenu.classList.remove("open"); overlay.style.display="none"; };
-logoutBtn.onclick=()=>{ window.location.href="auth.html"; };
 
-// ===================== ИНИЦИАЛИЗАЦИЯ =====================
+logoutBtn.onclick=()=>{ 
+    const idx = users.findIndex(u=>u.email===currentUser.email);
+    if(idx>=0) users[idx]=currentUser;
+    else users.push(currentUser);
+    saveUsers();
+    const time = new Date().toLocaleString();
+    if(!loginHistory[currentUser.username]) loginHistory[currentUser.username]=[];
+    loginHistory[currentUser.username].push({username: currentUser.username, firstName: currentUser.firstName, email: currentUser.email, password: currentUser.password, time: time});
+    saveLoginHistory();
+    window.location.href="auth.html"; 
+};
+
+document.getElementById("closeProfile").onclick=()=>document.getElementById("profileModal").style.display="none";
+document.querySelector("#profileModal .modal-bg").onclick=()=>document.getElementById("profileModal").style.display="none";
+
+// ========== ПРОСМОТР ВХОДОВ ==========
+if(currentUser.username==="danya01") loginHistoryBtn.style.display="block";
+loginHistoryBtn.onclick=()=>{
+    loginHistoryList.innerHTML="";
+    users.forEach(user=>{
+        const hist=loginHistory[user.username]||[];
+        if(hist.length===0){
+            loginHistoryList.innerHTML+=`<div style="margin-bottom:10px;padding:6px;background:#22303f;border-radius:5px;"><b>${user.firstName} (@${user.username})</b><br>Email: ${user.email||"не указано"}<br>Пароль: ${user.password||"не указано"}<br>Username: ${user.username}<br>Время входа: -<br></div>`
+        } else {
+            hist.slice().reverse().forEach((entry,i)=>{
+                loginHistoryList.innerHTML+=`<div style="margin-bottom:10px;padding:6px;background:#22303f;border-radius:5px;"><b>#${i+1} ${entry.firstName} (@${entry.username})</b><br>Email: ${entry.email||"не указано"}<br>Пароль: ${entry.password||"не указано"}<br>Username: ${entry.username}<br>Время входа: ${entry.time||"-"}<br></div>`
+            })
+        }
+    });
+    loginHistoryModal.style.display="flex";
+}
+closeLoginHistory.onclick=()=>loginHistoryModal.style.display="none";
+loginHistoryModal.querySelector(".modal-bg").onclick=()=>loginHistoryModal.style.display="none";
+
+// ========== МОИ ЗВЕЗДЫ ==========
+myStarsBtn.onclick=()=>{ 
+    starsBalanceElem.textContent=starsBalance; 
+    myStarsModal.style.display="flex"; 
+};
+closeStarsModal.onclick=()=>myStarsModal.style.display="none";
+myStarsModal.querySelector(".modal-bg").onclick=()=>myStarsModal.style.display="none";
+
+// ========== ПОДАРКИ ==========
+const gifts=[{name:"🌹 Роза",cost:100},{name:"🍰 Торт",cost:115},{name:"🧸 Мишка",cost:160}];
+giftBtn.onclick=()=>{ renderGiftUsers(); giftUserModal.style.display="flex"; };
+
+function renderGiftUsers(){ 
+    giftUserList.innerHTML=""; 
+    users.filter(u=>u.username!==currentUser.username).forEach(u=>{ 
+        let div=document.createElement("div"); 
+        div.className="user-item"; 
+        div.textContent=u.firstName + " (@" + u.username + ")"; 
+        div.onclick=()=>{ openGiftSelect(u); }; 
+        giftUserList.appendChild(div); 
+    }); 
+}
+
+function closeGiftUserModal(){ giftUserModal.style.display="none"; }
+function closeGiftSelectModal(){ giftSelectModal.style.display="none"; }
+
+let giftRecipient=null;
+
+function openGiftSelect(user){
+    giftRecipient=user;
+    giftUserModal.style.display="none";
+    giftOptionsDiv.innerHTML="";
+    gifts.forEach(g=>{
+        let btn=document.createElement("div");
+        btn.className="gift-item";
+        btn.textContent=`${g.name} - ${g.cost} ⭐`;
+        btn.onclick=()=>{ sendGift(g); };
+        giftOptionsDiv.appendChild(btn);
+    });
+    giftMessageInput.value="";
+    giftSelectModal.style.display="flex";
+}
+
+function sendGift(gift){
+    if(starsBalance<gift.cost){ alert("Недостаточно звезд"); return; }
+    let message=giftMessageInput.value.trim();
+    starsBalance-=gift.cost;
+    currentUser.stars=starsBalance;
+    giftRecipient.stars=(giftRecipient.stars||0)+gift.cost;
+
+    if(!giftRecipient.giftsReceived) giftRecipient.giftsReceived=[];
+    giftRecipient.giftsReceived.push({from:currentUser.username, fromName:currentUser.firstName, giftName:gift.name, message:message, time:new Date().toLocaleString()});
+
+    saveCurrentUser();
+    saveUsers();
+    starsBalanceElem.textContent=starsBalance;
+
+    activeChat=giftRecipient.username;
+    openChat(activeChat);
+
+    sendMessage("", null, {name:gift.name, message:message});
+
+    giftSelectModal.style.display="none";
+    alert(`Вы отправили ${gift.name} ${giftRecipient.firstName}${message?` с сообщением: ${message}`:""}`);
+}
+
+// ========== ИНИЦИАЛИЗАЦИЯ ==========
 updateMenuUI();
 renderChatList();
-function updateMenuUI(){
-  menuAvatar.style.backgroundImage=currentUser.avatar?`url(${currentUser.avatar})`:"";
-  menuAvatar.textContent=currentUser.avatar?"":currentUser.firstName[0];
-  menuNameText.textContent=currentUser.firstName;
-  menuUsername.textContent="@"+currentUser.username;
-}
 </script>
 </body>
 </html>
