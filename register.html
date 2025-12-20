@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Регистрация</title>
+<style>
+  body {
+    background: #001d3d;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 40px;
+  }
+  form {
+    display: inline-block;
+    background: #0d274b;
+    padding: 25px;
+    border-radius: 12px;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+  }
+  button {
+    padding: 12px 25px;
+    background: #20639b;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #1a5276;
+  }
+</style>
+</head>
+<body>
+
+<h1>Регистрация</h1>
+<form id="registerForm">
+  <label>Имя:</label><br>
+  <input type="text" id="firstName" required><br>
+
+  <label>Фамилия:</label><br>
+  <input type="text" id="lastName" required><br>
+
+  <label>Никнейм (username):</label><br>
+  <input type="text" id="username" required placeholder="напр. user123"><br>
+
+  <label>Email:</label><br>
+  <input type="email" id="email" required><br>
+
+  <label>Пароль:</label><br>
+  <input type="password" id="password" required><br>
+
+  <button type="submit">Зарегистрироваться</button>
+</form>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let firstName = document.getElementById("firstName").value.trim();
+  let lastName = document.getElementById("lastName").value.trim();
+  let username = document.getElementById("username").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+
+  let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+  // Добавляем пользователя ChatGPT, если ещё нет
+  if (!users.find(u => u.username === "assistant")) {
+    users.push({
+      firstName: "Chat",
+      lastName: "GPT",
+      username: "assistant",
+      email: "assistant@example.com",
+      password: "assistant"
+    });
+  }
+
+  if (users.find(u => u.email === email)) {
+    alert("Пользователь с таким email уже существует!");
+    return;
+  }
+  if (users.find(u => u.username === username)) {
+    alert("Никнейм занят, выбери другой!");
+    return;
+  }
+
+  let newUser = { firstName, lastName, username, email, password };
+  users.push(newUser);
+
+  localStorage.setItem("users", JSON.stringify(users));
+  localStorage.setItem("currentUser", JSON.stringify(newUser));
+
+  alert("Успешно зарегистрирован!");
+  window.location.href = "chat.html";
+});
+</script>
+
+</body>
+</html>
