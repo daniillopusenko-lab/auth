@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DarkPay — Вход по нику и Gmail, Поиск, Личка, 3D-звезда</title>
+  <title>DarkPay — @Юзы, Поиск аккаунтов, Общий чат и Личка</title>
   <style>
     * {
       box-sizing: border-box;
@@ -933,8 +933,15 @@
       word-break: break-word;
     }
 
+    .profile-handle-line {
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
     .profile-sub-meta {
-      margin-top: 6px;
+      margin-top: 8px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -1162,7 +1169,7 @@
       color: #f59e0b;
     }
 
-    /* ================= ПОИСК ПО НИКУ В СООБЩЕНИЯХ ================= */
+    /* ================= ПОИСК ПО @ЮЗУ И НИКУ В СООБЩЕНИЯХ ================= */
     .user-search-bar {
       display: flex;
       align-items: center;
@@ -1248,7 +1255,7 @@
     .dialog-name-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -1258,9 +1265,21 @@
       color: #f8fafc;
     }
 
-    .dialog-status {
+    .dialog-handle {
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .dialog-status.online {
       font-size: 13px;
       color: #22c55e;
+      font-weight: 700;
+    }
+
+    .dialog-status.offline {
+      font-size: 13px;
+      color: #94a3b8;
       font-weight: 700;
     }
 
@@ -1489,6 +1508,25 @@
       cursor: pointer;
     }
 
+    .msg-presence-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 8px;
+    }
+
+    .msg-presence-pill.online {
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .msg-presence-pill.offline {
+      color: #cbd5e1;
+      background: rgba(100, 116, 139, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
     .msg-mini-btn {
       padding: 2px 8px;
       border-radius: 6px;
@@ -1555,8 +1593,8 @@
     }
 
     .live-draft-bubble {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px dashed rgba(251, 191, 36, 0.7);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px dashed rgba(251, 191, 36, 0.75);
       color: #fef3c7;
       padding: 10px 15px;
       border-radius: 14px;
@@ -1565,6 +1603,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      word-break: break-word;
     }
 
     .typing-dots {
@@ -2185,7 +2224,7 @@
           <span class="logo-icon">⚡</span>
           <span class="logo-text">DARK<span>PAY</span></span>
         </div>
-        <p class="brand-subtitle">Биржа игровых ценностей • Авторизация</p>
+        <p class="brand-subtitle">Биржа игровых ценностей • @Юзы и Авторизация</p>
       </div>
 
       <div class="auth-tabs">
@@ -2198,12 +2237,12 @@
           ✉ Через Gmail (навсегда)
         </button>
         <button type="button" class="auth-mode-btn" id="mode-nick" onclick="switchAuthMode('nick')">
-          🎭 По нику (до выхода)
+          🎭 По @юзу и нику (до выхода)
         </button>
       </div>
 
       <div id="mode-info-box" class="mode-info-box gmail-info">
-        <b>Gmail-аккаунт сохраняется навсегда:</b> отправляет код подтверждения на почту, а при выходе аккаунт остаётся в базе.
+        <b>Gmail-аккаунт сохраняется навсегда:</b> по @юзу и нику аккаунт можно найти в поиске; при выходе аккаунт остаётся в базе.
       </div>
 
       <div id="inbox-sim-box" class="inbox-sim-box hidden">
@@ -2228,9 +2267,17 @@
         </div>
 
         <div class="input-group">
+          <label for="reg-username">
+            <span>Ваш @юз (уникальный логин для поиска)</span>
+            <span class="input-hint">например, @player_one</span>
+          </label>
+          <input type="text" id="reg-username" placeholder="@username (3–20 латинских символов, цифр и _)" autocomplete="off">
+        </div>
+
+        <div class="input-group">
           <label for="reg-nickname">
             <span>Никнейм</span>
-            <span class="input-hint">от 3 до 20 символов</span>
+            <span class="input-hint">отображается в профиле и чате</span>
           </label>
           <input type="text" id="reg-nickname" placeholder="Придумайте игровой никнейм" autocomplete="off">
         </div>
@@ -2277,7 +2324,7 @@
 
         <div class="secondary-actions-row">
           <button type="button" class="link-action-btn" onclick="resendVerificationCode()">🔄 Отправить код ещё раз</button>
-          <button type="button" class="link-action-btn" onclick="cancelCodeVerification()">← Изменить Gmail</button>
+          <button type="button" class="link-action-btn" onclick="cancelCodeVerification()">← Изменить данные</button>
         </div>
       </div>
 
@@ -2288,9 +2335,9 @@
           <input type="email" id="login-gmail" placeholder="name@gmail.com" autocomplete="email">
         </div>
 
-        <div class="input-group hidden" id="login-nick-group">
-          <label for="login-nickname">Никнейм (удалится при выходе)</label>
-          <input type="text" id="login-nickname" placeholder="Введите ваш никнейм" autocomplete="off">
+        <div class="input-group hidden" id="login-handle-group">
+          <label for="login-username">@Юз аккаунта (удалится при выходе)</label>
+          <input type="text" id="login-username" placeholder="@username" autocomplete="off">
         </div>
 
         <div class="input-group">
@@ -2309,9 +2356,9 @@
       <div class="system-status">
         <span class="status-indicator">
           <span class="status-dot"></span>
-          Ник до выхода • Премиум • 3D активны
+          @Юзы • Поиск аккаунтов • Онлайн/Офлайн
         </span>
-        <span id="accounts-counter">Gmail навсегда: 0 • Ник до выхода: 0</span>
+        <span id="accounts-counter">Аккаунтов: 0</span>
       </div>
     </div>
   </div>
@@ -2329,7 +2376,7 @@
       <div class="topbar-right">
         <button type="button" class="chat-quick-btn" onclick="openGlobalChatView()">
           <span>💬</span>
-          <span>Чат</span>
+          <span>Общий чат</span>
         </button>
 
         <button type="button" class="menu-trigger-btn" onclick="toggleUserDropdown(event)">
@@ -2346,12 +2393,12 @@
           </button>
 
           <button type="button" class="dropdown-item" id="nav-messages" onclick="navigateTo('messages')">
-            <span>Сообщения</span>
-            <span class="pill-badge" id="menu-dialogs-count">3</span>
+            <span>Сообщения и поиск</span>
+            <span class="pill-badge" id="menu-dialogs-count">0</span>
           </button>
 
           <button type="button" class="dropdown-item" id="nav-chat" onclick="openGlobalChatView()">
-            <span>Чат</span>
+            <span>Общий чат</span>
           </button>
 
           <button type="button" class="dropdown-item" id="nav-settings" onclick="navigateTo('settings')">
@@ -2401,6 +2448,7 @@
 
         <div class="profile-body">
           <h1 class="profile-name" id="profile-nickname-slot">Nickname</h1>
+          <div class="profile-handle-line" id="profile-handle-slot">@username</div>
           <div class="profile-sub-meta">
             <span class="profile-online">Онлайн</span>
             <span class="account-type-tag permanent" id="profile-account-badge">Gmail • Навсегда</span>
@@ -2448,17 +2496,17 @@
         </div>
       </section>
 
-      <!-- ВКЛАДКА 2: СООБЩЕНИЯ + ПОИСК ПО НИКУ -->
+      <!-- ВКЛАДКА 2: СООБЩЕНИЯ + ПОИСК ПО @ЮЗУ / НИКУ (ТОЛЬКО СУЩЕСТВУЮЩИЕ АККАУНТЫ) -->
       <section id="view-messages" class="subpage-view hidden">
         <div class="subpage-title-row">
-          <h1 class="subpage-title">Сообщения</h1>
+          <h1 class="subpage-title">Поиск по @юзу и Личка</h1>
           <button type="button" class="back-profile-btn" onclick="navigateTo('profile')">← В профиль</button>
         </div>
 
         <div class="user-search-bar">
           <span>🔍</span>
-          <input type="text" id="user-search-input" placeholder="Поиск пользователя по нику..." oninput="handleUserSearchInput()" onkeydown="if(event.key==='Enter') openSearchedOrFirstUserDm()">
-          <button type="button" class="search-open-dm-btn" onclick="openSearchedOrFirstUserDm()">Открыть личку</button>
+          <input type="text" id="user-search-input" placeholder="Введите @юз или ник существующего аккаунта..." oninput="handleUserSearchInput()" onkeydown="if(event.key==='Enter') openSearchedUserDm()">
+          <button type="button" class="search-open-dm-btn" onclick="openSearchedUserDm()">Найти и открыть личку</button>
         </div>
 
         <div class="dialogs-list" id="dialogs-list"></div>
@@ -2472,13 +2520,13 @@
               <span class="user-avatar-badge" id="chat-header-avatar" style="width:44px;height:44px;font-size:17px;background:linear-gradient(135deg,#dc2626,#7f1d1d);color:#fff;">☠</span>
               <div>
                 <div class="chat-peer-name" id="chat-header-name">Общий чат DarkPay</div>
-                <div class="chat-peer-status" id="chat-header-status">Видно кто и что пишет • На аватарку — личка</div>
+                <div class="chat-peer-status" id="chat-header-status">Виден всем • Статус онлайн/офлайн • Нажмите на аватарку для лички</div>
               </div>
             </div>
 
             <div class="mode-switch-group">
               <button type="button" class="mode-pill-btn active" id="pill-global" onclick="openGlobalChatView()">Общий чат</button>
-              <button type="button" class="mode-pill-btn" id="pill-dm" onclick="navigateTo('messages')">Личка</button>
+              <button type="button" class="mode-pill-btn" id="pill-dm" onclick="navigateTo('messages')">Поиск / Личка</button>
               <button type="button" class="back-profile-btn" onclick="navigateTo('profile')">← Профиль</button>
             </div>
           </div>
@@ -2568,6 +2616,11 @@
           </div>
 
           <div class="input-group">
+            <label for="settings-username">@Юз для поиска</label>
+            <input type="text" id="settings-username" placeholder="@username">
+          </div>
+
+          <div class="input-group">
             <label for="settings-nickname">Никнейм аккаунта</label>
             <input type="text" id="settings-nickname" placeholder="Новый никнейм">
           </div>
@@ -2640,14 +2693,13 @@
   </div>
 
   <script>
-    const GMAIL_ACCOUNTS_STORAGE_KEY = 'darkpay_gmail_accounts_v3';
-    const SESSION_NICK_ACCOUNTS_KEY = 'darkpay_session_nick_accounts_v1';
-    const GLOBAL_CHAT_STORAGE_KEY = 'darkpay_global_chat_v8';
-    const PINNED_MSG_STORAGE_KEY = 'darkpay_pinned_msg_v8';
-    const DM_CHATS_STORAGE_KEY = 'darkpay_dm_chats_v7';
+    const GMAIL_ACCOUNTS_STORAGE_KEY = 'darkpay_gmail_accounts_v4';
+    const SESSION_NICK_ACCOUNTS_KEY = 'darkpay_session_nick_accounts_v2';
+    const GLOBAL_CHAT_STORAGE_KEY = 'darkpay_global_chat_v9';
+    const PINNED_MSG_STORAGE_KEY = 'darkpay_pinned_msg_v9';
+    const DM_CHATS_STORAGE_KEY = 'darkpay_dm_chats_v8';
+    const ONLINE_USERS_STORAGE_KEY = 'darkpay_online_users_v1';
 
-    // Настройки EmailJS для отправки кода на реальный Gmail:
-    // Впишите свои ключи из https://dashboard.emailjs.com/
     const EMAILJS_CONFIG = {
       publicKey: '',
       serviceId: '',
@@ -2675,11 +2727,9 @@
     let pendingAttachment = null;
     let replyTarget = null;
     let currentChatMode = 'global';
-    let activeDmPeerNick = null;
+    let activeDmPeerHandle = null;
     let currentDraftText = '';
     let isEmojiPickerOpen = false;
-    let peerTypingTimer = null;
-    let peerTypingState = null;
 
     // Нежная музыка в стиле лобби PUBG через Web Audio API (управление только в настройках)
     let audioCtx = null;
@@ -2816,115 +2866,55 @@
       }, 95);
     }
 
-    const defaultGlobalMessages = [
-      {
-        id: 'msg_init_1',
-        senderNick: 'ALLENDUEL',
-        senderAvatar: 'A',
-        avatarBg: 'linear-gradient(135deg, #ef4444, #991b1b)',
-        avatarColor: '#ffffff',
-        hasPremiumStar: true,
-        text: 'Добро пожаловать в общий чат DarkPay! Нажмите на 3D-звезду возле ника, чтобы увидеть длительность и возможности подписки.',
-        replyTo: null,
-        attachment: null,
-        time: 'сейчас'
-      },
-      {
-        id: 'msg_init_2',
-        senderNick: 'LootHunter_99',
-        senderAvatar: 'L',
-        avatarBg: 'linear-gradient(135deg, #0ea5e9, #1d4ed8)',
-        avatarColor: '#ffffff',
-        hasPremiumStar: false,
-        text: 'Здарова! В настройках можно взять тест за 0₽ или тариф за 100₽ и открыть премиум-эмодзи с закреплением сообщений.',
-        replyTo: null,
-        attachment: null,
-        time: '1 мин назад'
-      }
-    ];
-
-    const defaultDmChats = {
-      allenduel: {
-        nick: 'ALLENDUEL',
-        avatarLetter: 'A',
-        avatarBg: 'linear-gradient(135deg, #ef4444, #991b1b)',
-        avatarColor: '#ffffff',
-        hasPremiumStar: true,
-        status: 'В сети',
-        unread: 1,
-        messages: [
-          {
-            id: 'dm_a_1',
-            senderNick: 'ALLENDUEL',
-            senderAvatar: 'A',
-            avatarBg: 'linear-gradient(135deg, #ef4444, #991b1b)',
-            avatarColor: '#ffffff',
-            hasPremiumStar: true,
-            text: 'Привет! Это личка с ALLENDUEL — пиши сюда, если нужно обсудить сделку.',
-            replyTo: null,
-            attachment: null,
-            time: 'только что'
-          }
-        ]
-      },
-      loothunter_99: {
-        nick: 'LootHunter_99',
-        avatarLetter: 'L',
-        avatarBg: 'linear-gradient(135deg, #0ea5e9, #1d4ed8)',
-        avatarColor: '#ffffff',
-        hasPremiumStar: false,
-        status: 'Онлайн',
-        unread: 1,
-        messages: [
-          {
-            id: 'dm_l_1',
-            senderNick: 'LootHunter_99',
-            senderAvatar: 'L',
-            avatarBg: 'linear-gradient(135deg, #0ea5e9, #1d4ed8)',
-            avatarColor: '#ffffff',
-            hasPremiumStar: false,
-            text: 'Здарова! Можешь кинуть в личку фото или видео шмота в Metro Royale?',
-            replyTo: null,
-            attachment: null,
-            time: '3 мин назад'
-          }
-        ]
-      },
-      viperx: {
-        nick: 'ViperX',
-        avatarLetter: 'V',
-        avatarBg: 'linear-gradient(135deg, #22c55e, #15803d)',
-        avatarColor: '#ffffff',
-        hasPremiumStar: false,
-        status: 'Онлайн',
-        unread: 0,
-        messages: [
-          {
-            id: 'dm_v_1',
-            senderNick: 'ViperX',
-            senderAvatar: 'V',
-            avatarBg: 'linear-gradient(135deg, #22c55e, #15803d)',
-            avatarColor: '#ffffff',
-            hasPremiumStar: false,
-            text: 'Привет, напиши когда будешь в сети.',
-            replyTo: null,
-            attachment: null,
-            time: '15 мин назад'
-          }
-        ]
-      }
-    };
+    const defaultGlobalMessages = [];
 
     function normalizeKey(val) {
       return String(val || '').trim().toLowerCase();
+    }
+
+    function normalizeHandle(raw) {
+      const cleaned = String(raw || '').trim().replace(/^@+/, '').toLowerCase();
+      return cleaned ? '@' + cleaned : '';
+    }
+
+    function isValidHandle(raw) {
+      const cleaned = String(raw || '').trim().replace(/^@+/, '');
+      return /^[a-zA-Z0-9_]{3,20}$/.test(cleaned);
     }
 
     function isValidGmail(email) {
       return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(String(email || '').trim());
     }
 
-    function isAllenduel(nick) {
-      return normalizeKey(nick) === 'allenduel';
+    function getOnlineHandlesSet() {
+      try {
+        const raw = localStorage.getItem(ONLINE_USERS_STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return new Set(arr);
+        }
+      } catch (e) {}
+      return new Set();
+    }
+
+    function setUserOnlineStatus(handle, isOnline) {
+      const h = normalizeHandle(handle);
+      if (!h) return;
+      const set = getOnlineHandlesSet();
+      if (isOnline) set.add(h);
+      else set.delete(h);
+      try {
+        localStorage.setItem(ONLINE_USERS_STORAGE_KEY, JSON.stringify(Array.from(set)));
+      } catch (e) {}
+    }
+
+    function isHandleOnline(handle) {
+      const h = normalizeHandle(handle);
+      if (!h) return false;
+      if (currentUserRecord && normalizeHandle(currentUserRecord.username) === h) {
+        return true;
+      }
+      return getOnlineHandlesSet().has(h);
     }
 
     function getSessionNickAccounts() {
@@ -2946,18 +2936,85 @@
       updateAccountsCounter();
     }
 
-    function deleteSessionNickAccount(nickKey) {
-      if (!nickKey) return;
-      delete window._memoryNickAccounts[nickKey];
+    function deleteSessionNickAccount(accountKey) {
+      if (!accountKey) return;
+      delete window._memoryNickAccounts[accountKey];
       try {
         const raw = sessionStorage.getItem(SESSION_NICK_ACCOUNTS_KEY);
         if (raw) {
           const parsed = JSON.parse(raw) || {};
-          delete parsed[nickKey];
+          delete parsed[accountKey];
           sessionStorage.setItem(SESSION_NICK_ACCOUNTS_KEY, JSON.stringify(parsed));
         }
       } catch (e) {}
       updateAccountsCounter();
+    }
+
+    function getGmailAccounts() {
+      let parsed = {};
+      try {
+        const raw = localStorage.getItem(GMAIL_ACCOUNTS_STORAGE_KEY);
+        if (raw) parsed = JSON.parse(raw) || {};
+      } catch (e) {}
+      const combined = { ...(window._memoryGmailAccounts || {}), ...parsed };
+      window._memoryGmailAccounts = combined;
+      return combined;
+    }
+
+    function persistGmailAccounts(accounts) {
+      window._memoryGmailAccounts = { ...accounts };
+      try {
+        localStorage.setItem(GMAIL_ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
+      } catch (e) {}
+      updateAccountsCounter();
+    }
+
+    function getAllRegisteredAccounts() {
+      const byHandle = new Map();
+      Object.values(getGmailAccounts()).forEach(acc => {
+        if (acc && acc.username) {
+          byHandle.set(normalizeHandle(acc.username), acc);
+        }
+      });
+      Object.values(getSessionNickAccounts()).forEach(acc => {
+        if (acc && acc.username) {
+          byHandle.set(normalizeHandle(acc.username), acc);
+        }
+      });
+      return Array.from(byHandle.values());
+    }
+
+    function findAccountByHandleOrNick(query) {
+      const clean = String(query || '').trim().toLowerCase();
+      if (!clean) return null;
+      const withoutAt = clean.replace(/^@+/, '');
+
+      const all = getAllRegisteredAccounts();
+      const exactHandle = all.find(acc => normalizeHandle(acc.username) === '@' + withoutAt);
+      if (exactHandle) return exactHandle;
+
+      const exactNick = all.find(acc => normalizeKey(acc.nickname) === clean);
+      if (exactNick) return exactNick;
+
+      return all.find(acc =>
+        normalizeHandle(acc.username).includes(withoutAt) ||
+        normalizeKey(acc.nickname).includes(clean)
+      ) || null;
+    }
+
+    function isHandleTaken(handle, excludeAccountKey = '') {
+      const target = normalizeHandle(handle);
+      return getAllRegisteredAccounts().some(acc =>
+        acc.key !== excludeAccountKey && normalizeHandle(acc.username) === target
+      );
+    }
+
+    function updateAccountsCounter() {
+      const total = getAllRegisteredAccounts().length;
+      const el = document.getElementById('accounts-counter');
+      if (el) {
+        el.textContent = `Аккаунтов: ${total}`;
+      }
     }
 
     function isPremiumActive(record) {
@@ -2997,47 +3054,40 @@
       }
     }
 
-    function renderNickWithStarHtml(nick, hasStar, nickForModal) {
+    function renderNickWithStarHtml(nick, hasStar, handleForModal) {
       const safeNick = escapeHtml(nick);
       if (!hasStar) {
         return `<span>${safeNick}</span>`;
       }
-      const modalTarget = escapeAttr(nickForModal || nick);
+      const modalTarget = escapeAttr(handleForModal || nick);
       return `
         <span class="nick-with-star">
           <span>${safeNick}</span>
-          <button type="button" class="star-3d-btn" title="Подписка и возможности 3D-звезды" onclick="event.stopPropagation(); openStarModalForNick('${modalTarget}')">
+          <button type="button" class="star-3d-btn" title="Подписка и возможности 3D-звезды" onclick="event.stopPropagation(); openStarModalForHandle('${modalTarget}')">
             <span class="star-3d-glyph">✦</span>
           </button>
         </span>
       `;
     }
 
-    function openStarModalForNick(nick) {
+    function openStarModalForHandle(handleOrNick) {
       const modal = document.getElementById('star-modal');
       const titleNick = document.getElementById('star-modal-nick');
       const durationEl = document.getElementById('star-modal-duration');
 
-      titleNick.textContent = nick;
+      const acc = findAccountByHandleOrNick(handleOrNick);
+      const displayTitle = acc ? `${acc.nickname} (${acc.username})` : String(handleOrNick || 'DARKPAY PREMIUM');
+      titleNick.textContent = displayTitle;
 
-      if (currentUserRecord && normalizeKey(currentUserRecord.nickname) === normalizeKey(nick)) {
-        if (isPremiumActive(currentUserRecord)) {
-          const rem = formatRemainingSubscription(currentUserRecord.premium.expiresAt);
-          const planName = currentUserRecord.premium.planName || 'Премиум';
-          durationEl.innerHTML = `
-            <b>Тариф:</b> ${escapeHtml(planName)}<br>
-            <b>Длительность (осталось):</b> ${escapeHtml(rem)}
-          `;
-        } else {
-          durationEl.innerHTML = '<b>Подписка завершена</b> — 3D-звезда снята.';
-        }
-      } else if (isAllenduel(nick)) {
+      if (acc && isPremiumActive(acc)) {
+        const rem = formatRemainingSubscription(acc.premium.expiresAt);
+        const planName = acc.premium.planName || 'Премиум';
         durationEl.innerHTML = `
-          <b>Тариф:</b> Премиум (100₽ • 30 дней)<br>
-          <b>Длительность:</b> 30 дней (активен)
+          <b>Тариф:</b> ${escapeHtml(planName)}<br>
+          <b>Длительность (осталось):</b> ${escapeHtml(rem)}
         `;
       } else {
-        durationEl.innerHTML = '<b>Длительность:</b> Активная подписка DarkPay Premium';
+        durationEl.innerHTML = '<b>Подписка активна</b> — 3D-звезда закреплена за тарифом.';
       }
 
       modal.classList.remove('hidden');
@@ -3116,53 +3166,20 @@
       }
     }
 
-    function getAvatarPalette(nick) {
-      if (isAllenduel(nick)) {
-        return {
-          bg: 'linear-gradient(135deg, #ef4444, #991b1b)',
-          color: '#ffffff'
-        };
-      }
+    function getAvatarPalette(seed) {
       const palettes = [
         { bg: 'linear-gradient(135deg, #0ea5e9, #1d4ed8)', color: '#ffffff' },
         { bg: 'linear-gradient(135deg, #22c55e, #15803d)', color: '#ffffff' },
         { bg: 'linear-gradient(135deg, #a855f7, #6b21a8)', color: '#ffffff' },
-        { bg: 'linear-gradient(135deg, #f59e0b, #b45309)', color: '#090c12' }
+        { bg: 'linear-gradient(135deg, #f59e0b, #b45309)', color: '#090c12' },
+        { bg: 'linear-gradient(135deg, #ef4444, #991b1b)', color: '#ffffff' }
       ];
       let hash = 0;
-      const key = normalizeKey(nick);
+      const key = normalizeKey(seed);
       for (let i = 0; i < key.length; i++) {
         hash = (hash * 31 + key.charCodeAt(i)) % palettes.length;
       }
       return palettes[Math.abs(hash) % palettes.length];
-    }
-
-    function getGmailAccounts() {
-      let parsed = {};
-      try {
-        const raw = localStorage.getItem(GMAIL_ACCOUNTS_STORAGE_KEY);
-        if (raw) parsed = JSON.parse(raw) || {};
-      } catch (e) {}
-      const combined = { ...(window._memoryGmailAccounts || {}), ...parsed };
-      window._memoryGmailAccounts = combined;
-      return combined;
-    }
-
-    function persistGmailAccounts(accounts) {
-      window._memoryGmailAccounts = { ...accounts };
-      try {
-        localStorage.setItem(GMAIL_ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
-      } catch (e) {}
-      updateAccountsCounter();
-    }
-
-    function updateAccountsCounter() {
-      const gmailCount = Object.keys(getGmailAccounts()).length;
-      const nickCount = Object.keys(getSessionNickAccounts()).length;
-      const el = document.getElementById('accounts-counter');
-      if (el) {
-        el.textContent = `Gmail навсегда: ${gmailCount} • Ник до выхода: ${nickCount}`;
-      }
     }
 
     function getGlobalMessages() {
@@ -3170,10 +3187,10 @@
         const raw = localStorage.getItem(GLOBAL_CHAT_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed)) return parsed;
         }
       } catch (e) {}
-      if (window._memoryGlobalChat) return window._memoryGlobalChat;
+      if (Array.isArray(window._memoryGlobalChat)) return window._memoryGlobalChat;
       window._memoryGlobalChat = [...defaultGlobalMessages];
       return window._memoryGlobalChat;
     }
@@ -3194,7 +3211,7 @@
         }
       } catch (e) {}
       if (window._memoryDmChats) return window._memoryDmChats;
-      window._memoryDmChats = JSON.parse(JSON.stringify(defaultDmChats));
+      window._memoryDmChats = {};
       return window._memoryDmChats;
     }
 
@@ -3206,31 +3223,41 @@
       updateMessagesBadgeCount();
     }
 
-    function ensureDmThread(peerNick) {
+    function getDmThreadKey(handleA, handleB) {
+      const pair = [normalizeHandle(handleA), normalizeHandle(handleB)].sort();
+      return `${pair[0]}__${pair[1]}`;
+    }
+
+    function ensureDmThreadBetween(myHandle, peerAccount) {
+      if (!myHandle || !peerAccount || !peerAccount.username) return null;
+      const peerHandle = normalizeHandle(peerAccount.username);
+      if (normalizeHandle(myHandle) === peerHandle) return null;
+
+      const threadKey = getDmThreadKey(myHandle, peerHandle);
       const chats = getDmChats();
-      const key = normalizeKey(peerNick);
-      if (!key) return null;
-      if (!chats[key]) {
-        const cleanNick = String(peerNick).trim();
-        const pal = getAvatarPalette(cleanNick);
-        chats[key] = {
-          nick: cleanNick,
-          avatarLetter: cleanNick.charAt(0).toUpperCase() || 'U',
+      if (!chats[threadKey]) {
+        const pal = getAvatarPalette(peerHandle);
+        chats[threadKey] = {
+          threadKey: threadKey,
+          participants: [normalizeHandle(myHandle), peerHandle],
+          peerHandle: peerHandle,
+          peerNick: peerAccount.nickname,
+          avatarLetter: (peerAccount.nickname || peerHandle.slice(1)).charAt(0).toUpperCase() || 'U',
           avatarBg: pal.bg,
           avatarColor: pal.color,
-          hasPremiumStar: isAllenduel(cleanNick),
-          status: 'В сети',
           unread: 0,
           messages: []
         };
         saveDmChats(chats);
+      } else {
+        chats[threadKey].peerNick = peerAccount.nickname;
+        chats[threadKey].peerHandle = peerHandle;
       }
-      return chats[key];
+      return chats[threadKey];
     }
 
     function updateMessagesBadgeCount() {
-      const chats = getDmChats();
-      const count = Object.keys(chats).length;
+      const count = getAllRegisteredAccounts().length;
       const badge = document.getElementById('menu-dialogs-count');
       if (badge) badge.textContent = count;
     }
@@ -3297,7 +3324,7 @@
       const infoBox = document.getElementById('mode-info-box');
       const regGmailGroup = document.getElementById('reg-gmail-group');
       const loginGmailGroup = document.getElementById('login-gmail-group');
-      const loginNickGroup = document.getElementById('login-nick-group');
+      const loginHandleGroup = document.getElementById('login-handle-group');
       const regSubmit = document.getElementById('register-submit-btn');
       const loginSubmit = document.getElementById('login-submit-btn');
 
@@ -3306,11 +3333,11 @@
         btnNick.classList.remove('active');
 
         infoBox.className = 'mode-info-box gmail-info';
-        infoBox.innerHTML = '<b>Gmail-аккаунт сохраняется навсегда:</b> отправляет код на Gmail (через EmailJS при заполненных ключах) и остаётся после выхода.';
+        infoBox.innerHTML = '<b>Gmail-аккаунт сохраняется навсегда:</b> по @юзу и нику аккаунт можно найти в поиске; при выходе аккаунт остаётся в базе.';
 
         regGmailGroup.classList.remove('hidden');
         loginGmailGroup.classList.remove('hidden');
-        loginNickGroup.classList.add('hidden');
+        loginHandleGroup.classList.add('hidden');
 
         regSubmit.textContent = 'Отправить код на Gmail';
         loginSubmit.textContent = 'Войти через Gmail';
@@ -3319,14 +3346,14 @@
         btnNick.classList.add('active');
 
         infoBox.className = 'mode-info-box nick-info';
-        infoBox.innerHTML = '<b>Вход только по нику:</b> аккаунт создаётся на сессию и <b>удаляется при выходе</b> — повторно зайти по нему после выхода нельзя.';
+        infoBox.innerHTML = '<b>Вход по @юзу и нику:</b> аккаунт создаётся на сессию и <b>удаляется при выходе</b> — после выхода пропадает из поиска и повторный вход по нему невозможен.';
 
         regGmailGroup.classList.add('hidden');
         loginGmailGroup.classList.add('hidden');
-        loginNickGroup.classList.remove('hidden');
+        loginHandleGroup.classList.remove('hidden');
 
-        regSubmit.textContent = 'Создать и войти по нику (до выхода)';
-        loginSubmit.textContent = 'Войти по нику';
+        regSubmit.textContent = 'Создать и войти (до выхода)';
+        loginSubmit.textContent = 'Войти по @юзу';
       }
     }
 
@@ -3356,7 +3383,7 @@
       return String(Math.floor(100000 + Math.random() * 900000));
     }
 
-    async function dispatchVerificationCodeToGmail(targetGmail, code, nickname) {
+    async function dispatchVerificationCodeToGmail(targetGmail, code, nickname, handle) {
       const statusEl = document.getElementById('mail-delivery-status');
       const hasEmailJsKeys = Boolean(
         EMAILJS_CONFIG.publicKey && EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId
@@ -3375,6 +3402,7 @@
               template_params: {
                 to_email: targetGmail,
                 nickname: nickname,
+                username: handle,
                 code: code
               }
             })
@@ -3385,24 +3413,34 @@
             }
             return { sentReal: true };
           }
-        } catch (err) {
-          // Если сеть/ключи не прошли — покажем локальный код подтверждения ниже
-        }
+        } catch (err) {}
       }
 
       if (statusEl) {
-        statusEl.innerHTML = `Код для <b>${escapeHtml(targetGmail)}</b> (для реальной отправки на почту впишите ключи EmailJS в <code>EMAILJS_CONFIG</code>):`;
+        statusEl.innerHTML = `Код для <b>${escapeHtml(targetGmail)}</b> (для отправки на реальный Gmail впишите ключи EmailJS в <code>EMAILJS_CONFIG</code>):`;
       }
       return { sentReal: false };
     }
 
     async function handleRegister() {
+      const rawHandle = document.getElementById('reg-username').value.trim();
       const nickname = document.getElementById('reg-nickname').value.trim();
       const password = document.getElementById('reg-password').value;
       const confirmPassword = document.getElementById('reg-password-confirm').value;
 
-      if (!/^[a-zA-Zа-яА-ЯёЁ0-9_]{3,20}$/.test(nickname)) {
-        showMessage('Никнейм должен быть от 3 до 20 символов (буквы, цифры и _ без пробелов).', 'error');
+      if (!isValidHandle(rawHandle)) {
+        showMessage('@Юз должен содержать от 3 до 20 символов (латинские буквы, цифры и _).', 'error');
+        return;
+      }
+
+      const handle = normalizeHandle(rawHandle);
+      if (isHandleTaken(handle)) {
+        showMessage(`@Юз «${handle}» уже занят другим аккаунтом.`, 'error');
+        return;
+      }
+
+      if (!/^[a-zA-Zа-яА-ЯёЁ0-9_ ]{2,24}$/.test(nickname)) {
+        showMessage('Никнейм должен содержать от 2 до 24 символов.', 'error');
         return;
       }
 
@@ -3435,6 +3473,7 @@
         pendingGmailRegistration = {
           gmail: gmailRaw,
           gmailKey: gmailKey,
+          username: handle,
           nickname: nickname,
           password: password,
           code: code
@@ -3445,7 +3484,7 @@
         document.getElementById('verify-code-input').value = '';
 
         switchAuthTab('verify');
-        const res = await dispatchVerificationCodeToGmail(gmailRaw, code, nickname);
+        const res = await dispatchVerificationCodeToGmail(gmailRaw, code, nickname, handle);
         showMessage(
           res.sentReal
             ? `Код отправлен на ${gmailRaw}. Введите 6 цифр из письма.`
@@ -3453,18 +3492,19 @@
           'success'
         );
       } else {
-        const nickKey = normalizeKey(nickname);
+        const tempKey = 'nick_' + normalizeKey(handle);
         const nickAccounts = getSessionNickAccounts();
-        if (nickAccounts[nickKey]) {
-          showMessage('Этот ник уже активен в текущей сессии. Выберите другой ник.', 'error');
+        if (nickAccounts[tempKey]) {
+          showMessage('Этот @юз уже активен в текущей сессии. Выберите другой.', 'error');
           return;
         }
 
         const tempRecord = {
           authType: 'nick',
           permanent: false,
-          key: nickKey,
+          key: tempKey,
           gmail: '',
+          username: handle,
           nickname: nickname,
           password: password,
           createdAt: new Date().toISOString(),
@@ -3474,14 +3514,15 @@
           premium: null
         };
 
-        nickAccounts[nickKey] = tempRecord;
+        nickAccounts[tempKey] = tempRecord;
         persistSessionNickAccounts(nickAccounts);
 
+        document.getElementById('reg-username').value = '';
         document.getElementById('reg-nickname').value = '';
         document.getElementById('reg-password').value = '';
         document.getElementById('reg-password-confirm').value = '';
 
-        runLoginLoadingScreen('Запуск профиля по нику (удалится при выходе)...', () => {
+        runLoginLoadingScreen('Запуск профиля (удалится при выходе)...', () => {
           openApp(tempRecord);
         });
       }
@@ -3500,7 +3541,8 @@
       await dispatchVerificationCodeToGmail(
         pendingGmailRegistration.gmail,
         newCode,
-        pendingGmailRegistration.nickname
+        pendingGmailRegistration.nickname,
+        pendingGmailRegistration.username
       );
       showMessage(`Новый код отправлен на ${pendingGmailRegistration.gmail}.`, 'success');
     }
@@ -3529,6 +3571,7 @@
         verified: true,
         key: pendingGmailRegistration.gmailKey,
         gmail: pendingGmailRegistration.gmail,
+        username: pendingGmailRegistration.username,
         nickname: pendingGmailRegistration.nickname,
         password: pendingGmailRegistration.password,
         createdAt: new Date().toISOString(),
@@ -3543,6 +3586,7 @@
 
       pendingGmailRegistration = null;
       document.getElementById('reg-gmail').value = '';
+      document.getElementById('reg-username').value = '';
       document.getElementById('reg-nickname').value = '';
       document.getElementById('reg-password').value = '';
       document.getElementById('reg-password-confirm').value = '';
@@ -3585,6 +3629,9 @@
 
         record.authType = 'gmail';
         record.permanent = true;
+        if (!record.username) {
+          record.username = '@' + gmailRaw.split('@')[0].replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 16);
+        }
 
         document.getElementById('login-gmail').value = '';
         document.getElementById('login-password').value = '';
@@ -3593,19 +3640,20 @@
           openApp(record);
         });
       } else {
-        const nickRaw = document.getElementById('login-nickname').value.trim();
-        const nickKey = normalizeKey(nickRaw);
+        const handleRaw = document.getElementById('login-username').value.trim();
+        const handle = normalizeHandle(handleRaw);
+        const tempKey = 'nick_' + normalizeKey(handle);
 
-        if (!nickRaw) {
-          showMessage('Введите никнейм.', 'error');
+        if (!handle) {
+          showMessage('Введите @юз аккаунта.', 'error');
           return;
         }
 
         const nickAccounts = getSessionNickAccounts();
-        const tempRecord = nickAccounts[nickKey];
+        const tempRecord = nickAccounts[tempKey];
         if (!tempRecord) {
           showMessage(
-            'Аккаунта по этому нику нет — аккаунты по нику удаляются при выходе. Зарегистрируйте ник заново или войдите через Gmail.',
+            'Аккаунта с таким @юзом нет — аккаунты без Gmail удаляются при выходе. Зарегистрируйте заново или войдите через Gmail.',
             'error'
           );
           return;
@@ -3616,10 +3664,10 @@
           return;
         }
 
-        document.getElementById('login-nickname').value = '';
+        document.getElementById('login-username').value = '';
         document.getElementById('login-password').value = '';
 
-        runLoginLoadingScreen('Входим по нику...', () => {
+        runLoginLoadingScreen('Входим по @юзу...', () => {
           openApp(tempRecord);
         });
       }
@@ -3627,15 +3675,18 @@
 
     function syncUserLabels(record) {
       const nick = record.nickname;
+      const handle = record.username || '@user';
       const letter = nick.charAt(0).toUpperCase() || 'P';
       const hasStar = isPremiumActive(record);
 
-      document.getElementById('topbar-nickname-slot').innerHTML = renderNickWithStarHtml(nick.toUpperCase(), hasStar, nick);
-      document.getElementById('dropdown-nickname-slot').innerHTML = renderNickWithStarHtml(nick, hasStar, nick);
-      document.getElementById('profile-nickname-slot').innerHTML = renderNickWithStarHtml(nick, hasStar, nick);
+      document.getElementById('topbar-nickname-slot').innerHTML = renderNickWithStarHtml(nick.toUpperCase(), hasStar, handle);
+      document.getElementById('dropdown-nickname-slot').innerHTML = renderNickWithStarHtml(nick, hasStar, handle);
+      document.getElementById('profile-nickname-slot').innerHTML = renderNickWithStarHtml(nick, hasStar, handle);
+      document.getElementById('profile-handle-slot').textContent = handle;
 
       document.getElementById('mini-avatar-letter').textContent = letter;
       document.getElementById('profile-avatar-letter').textContent = letter;
+      document.getElementById('settings-username').value = handle;
       document.getElementById('settings-nickname').value = nick;
       document.getElementById('settings-currency').value = record.currency || 'RUB';
 
@@ -3645,7 +3696,7 @@
         badge.textContent = `Gmail • ${record.gmail} (Навсегда)`;
       } else {
         badge.className = 'account-type-tag temporary';
-        badge.textContent = 'По нику • Удалится при выходе';
+        badge.textContent = 'Без Gmail • Удалится при выходе';
       }
     }
 
@@ -3681,7 +3732,7 @@
         renderDialogsList();
       } else if (section === 'chat') {
         renderEmojiPicker();
-        if (currentChatMode === 'dm' && activeDmPeerNick) {
+        if (currentChatMode === 'dm' && activeDmPeerHandle) {
           renderDmChat();
         } else {
           openGlobalChatView(false);
@@ -3695,7 +3746,7 @@
 
     function openGlobalChatView(shouldSwitchSection = true) {
       currentChatMode = 'global';
-      activeDmPeerNick = null;
+      activeDmPeerHandle = null;
       currentDraftText = '';
       document.getElementById('chat-input').value = '';
       clearReplyTarget();
@@ -3720,24 +3771,28 @@
       }
     }
 
-    function openDirectMessageWith(peerNick) {
-      const cleanNick = String(peerNick || '').trim();
-      if (!cleanNick) return;
-
-      if (currentUserRecord && normalizeKey(cleanNick) === normalizeKey(currentUserRecord.nickname)) {
+    function openDirectMessageByHandleOrNick(target) {
+      if (!currentUserRecord) return;
+      const peerAcc = findAccountByHandleOrNick(target);
+      if (!peerAcc) {
+        renderDialogsList();
         return;
       }
 
-      const thread = ensureDmThread(cleanNick);
+      const myHandle = normalizeHandle(currentUserRecord.username);
+      const peerHandle = normalizeHandle(peerAcc.username);
+      if (myHandle === peerHandle) return;
+
+      const thread = ensureDmThreadBetween(myHandle, peerAcc);
       if (!thread) return;
 
       thread.unread = 0;
       const chats = getDmChats();
-      chats[normalizeKey(cleanNick)] = thread;
+      chats[thread.threadKey] = thread;
       saveDmChats(chats);
 
       currentChatMode = 'dm';
-      activeDmPeerNick = thread.nick;
+      activeDmPeerHandle = peerHandle;
       currentDraftText = '';
       document.getElementById('chat-input').value = '';
       clearReplyTarget();
@@ -3747,9 +3802,11 @@
       headerAv.style.background = thread.avatarBg;
       headerAv.style.color = thread.avatarColor;
 
-      document.getElementById('chat-header-name').textContent = `Личка • ${thread.nick}`;
-      updateHeaderTypingStatus();
-      document.getElementById('chat-input').placeholder = `Написать лично ${thread.nick}...`;
+      const onlineText = isHandleOnline(peerHandle) ? 'Онлайн' : 'Офлайн';
+      document.getElementById('chat-header-name').textContent = `Личка • ${peerAcc.nickname} (${peerAcc.username})`;
+      document.getElementById('chat-header-status').textContent = `${onlineText} • Личная переписка`;
+      document.getElementById('chat-header-status').style.color = isHandleOnline(peerHandle) ? '#22c55e' : '#94a3b8';
+      document.getElementById('chat-input').placeholder = `Написать лично ${peerAcc.nickname} (${peerAcc.username})...`;
 
       document.getElementById('pill-global').classList.remove('active');
       document.getElementById('pill-dm').classList.add('active');
@@ -3765,95 +3822,45 @@
       const myNick = currentUserRecord ? currentUserRecord.nickname : 'Вы';
       const trimmed = currentDraftText.trim();
 
-      if (peerTypingState && peerTypingState.text) {
-        statusEl.textContent = `✍️ ${peerTypingState.nick} пишет: «${peerTypingState.text}»`;
-        statusEl.style.color = '#38bdf8';
-        return;
-      }
-
       if (trimmed.length > 0) {
         statusEl.textContent = `✍️ ${myNick} пишет: «${trimmed}»`;
         statusEl.style.color = '#fbbf24';
         return;
       }
 
-      statusEl.style.color = '#22c55e';
-      if (currentChatMode === 'dm' && activeDmPeerNick) {
-        statusEl.textContent = `Личная переписка с ${activeDmPeerNick} • Видно что пишут`;
+      if (currentChatMode === 'dm' && activeDmPeerHandle) {
+        const peerAcc = findAccountByHandleOrNick(activeDmPeerHandle);
+        const peerName = peerAcc ? `${peerAcc.nickname} (${peerAcc.username})` : activeDmPeerHandle;
+        const isOn = isHandleOnline(activeDmPeerHandle);
+        statusEl.textContent = `${isOn ? 'Онлайн' : 'Офлайн'} • Личка с ${peerName}`;
+        statusEl.style.color = isOn ? '#22c55e' : '#94a3b8';
       } else {
-        statusEl.textContent = 'Нажмите на сообщение — ответить • На аватарку — личка';
+        statusEl.textContent = 'Общий чат виден всем • Нажмите на аватарку для перехода в личку';
+        statusEl.style.color = '#22c55e';
       }
     }
 
     function handleTypingInput() {
       currentDraftText = document.getElementById('chat-input').value;
       updateHeaderTypingStatus();
-      if (currentChatMode === 'dm' && activeDmPeerNick) {
-        renderDmChat();
-      } else {
-        renderGlobalChat();
-      }
+      renderLiveDraftRowOnly();
     }
 
-    function triggerPeerLiveTypingPreview(peerNick, fullReplyText) {
-      if (peerTypingTimer) clearTimeout(peerTypingTimer);
-      const pal = getAvatarPalette(peerNick);
-      let idx = 1;
-
-      peerTypingTimer = setInterval(() => {
-        const sliceText = fullReplyText.slice(0, idx);
-        peerTypingState = {
-          nick: peerNick,
-          letter: peerNick.charAt(0).toUpperCase() || 'U',
-          bg: pal.bg,
-          color: pal.color,
-          text: sliceText
-        };
-        updateHeaderTypingStatus();
-        if (currentChatMode === 'dm' && activeDmPeerNick) renderDmChat();
-        else renderGlobalChat();
-
-        idx += 2;
-        if (idx > fullReplyText.length) {
-          clearInterval(peerTypingTimer);
-          peerTypingTimer = null;
-          setTimeout(() => {
-            peerTypingState = null;
-            updateHeaderTypingStatus();
-            if (currentChatMode === 'dm' && activeDmPeerNick) renderDmChat();
-            else renderGlobalChat();
-          }, 420);
-        }
-      }, 65);
-    }
-
-    function appendLiveDraftBubble(box) {
-      if (peerTypingState && peerTypingState.text) {
-        const peerRow = document.createElement('div');
-        peerRow.className = 'msg-row incoming';
-        peerRow.innerHTML = `
-          <span class="msg-avatar" style="background:${peerTypingState.bg};color:${peerTypingState.color};cursor:default;">${peerTypingState.letter}</span>
-          <div class="msg-content-wrap">
-            <div class="msg-meta-header">
-              <span class="msg-author-nick" style="color:#38bdf8;">${escapeHtml(peerTypingState.nick)} пишет...</span>
-            </div>
-            <div class="live-draft-bubble" style="border-color:rgba(56,189,248,0.65);background:rgba(14,165,233,0.14);color:#e0f2fe;">
-              <span class="typing-dots"><span></span><span></span><span></span></span>
-              <span>${escapeHtml(peerTypingState.text)}</span>
-            </div>
-          </div>
-        `;
-        box.appendChild(peerRow);
-      }
+    function renderLiveDraftRowOnly() {
+      const box = document.getElementById('chat-messages');
+      if (!box) return;
+      const existing = document.getElementById('live-draft-message-row');
+      if (existing) existing.remove();
 
       const trimmed = currentDraftText.trim();
       if (!trimmed) return;
 
       const myNick = currentUserRecord ? currentUserRecord.nickname : 'Player';
       const letter = myNick.charAt(0).toUpperCase() || 'P';
-      const pal = getAvatarPalette(myNick);
+      const pal = getAvatarPalette(currentUserRecord ? currentUserRecord.username : myNick);
 
       const draftRow = document.createElement('div');
+      draftRow.id = 'live-draft-message-row';
       draftRow.className = 'msg-row live-draft-row';
       draftRow.innerHTML = `
         <span class="msg-avatar" style="background:${pal.bg};color:${pal.color};cursor:default;">${letter}</span>
@@ -3868,6 +3875,7 @@
         </div>
       `;
       box.appendChild(draftRow);
+      box.scrollTop = box.scrollHeight;
     }
 
     function toggleEmojiPicker() {
@@ -3931,80 +3939,22 @@
       handleTypingInput();
     }
 
-    function collectKnownUsersForSearch() {
-      const map = new Map();
-
-      Object.values(getDmChats()).forEach(t => {
-        if (t && t.nick) {
-          map.set(normalizeKey(t.nick), {
-            nick: t.nick,
-            avatarLetter: t.avatarLetter || t.nick.charAt(0).toUpperCase(),
-            avatarBg: t.avatarBg || getAvatarPalette(t.nick).bg,
-            avatarColor: t.avatarColor || getAvatarPalette(t.nick).color,
-            hasPremiumStar: Boolean(t.hasPremiumStar || isAllenduel(t.nick)),
-            status: t.status || 'В сети',
-            thread: t
-          });
-        }
-      });
-
-      getGlobalMessages().forEach(m => {
-        if (m && m.senderNick) {
-          const key = normalizeKey(m.senderNick);
-          if (!map.has(key)) {
-            map.set(key, {
-              nick: m.senderNick,
-              avatarLetter: m.senderAvatar || m.senderNick.charAt(0).toUpperCase(),
-              avatarBg: m.avatarBg || getAvatarPalette(m.senderNick).bg,
-              avatarColor: m.avatarColor || getAvatarPalette(m.senderNick).color,
-              hasPremiumStar: Boolean(m.hasPremiumStar || isAllenduel(m.senderNick)),
-              status: 'В чате',
-              thread: null
-            });
-          }
-        }
-      });
-
-      Object.values(getGmailAccounts()).forEach(acc => {
-        if (acc && acc.nickname) {
-          const key = normalizeKey(acc.nickname);
-          if (!map.has(key)) {
-            const pal = getAvatarPalette(acc.nickname);
-            map.set(key, {
-              nick: acc.nickname,
-              avatarLetter: acc.nickname.charAt(0).toUpperCase(),
-              avatarBg: pal.bg,
-              avatarColor: pal.color,
-              hasPremiumStar: isPremiumActive(acc),
-              status: 'Зарегистрирован',
-              thread: null
-            });
-          }
-        }
-      });
-
-      return Array.from(map.values());
-    }
-
     function handleUserSearchInput() {
       renderDialogsList();
     }
 
-    function openSearchedOrFirstUserDm() {
+    function openSearchedUserDm() {
       const input = document.getElementById('user-search-input');
       const query = input ? input.value.trim() : '';
-      if (!query) {
-        const first = collectKnownUsersForSearch()[0];
-        if (first) openDirectMessageWith(first.nick);
+      if (!query) return;
+
+      const found = findAccountByHandleOrNick(query);
+      if (!found) {
+        renderDialogsList();
         return;
       }
 
-      const matches = collectKnownUsersForSearch().filter(u =>
-        normalizeKey(u.nick).includes(normalizeKey(query))
-      );
-
-      const targetNick = matches.length > 0 ? matches[0].nick : query;
-      openDirectMessageWith(targetNick);
+      openDirectMessageByHandleOrNick(found.username);
     }
 
     function renderDialogsList() {
@@ -4014,64 +3964,63 @@
 
       const searchInput = document.getElementById('user-search-input');
       const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const queryWithoutAt = query.replace(/^@+/, '');
 
-      const users = collectKnownUsersForSearch().filter(u => {
+      const myHandle = currentUserRecord ? normalizeHandle(currentUserRecord.username) : '';
+
+      const accounts = getAllRegisteredAccounts().filter(acc => {
+        if (!acc || !acc.username) return false;
+        if (normalizeHandle(acc.username) === myHandle) return false;
         if (!query) return true;
-        return normalizeKey(u.nick).includes(query);
+        return (
+          normalizeHandle(acc.username).includes(queryWithoutAt) ||
+          normalizeKey(acc.nickname).includes(query)
+        );
       });
 
-      if (users.length === 0 && query) {
-        const pal = getAvatarPalette(query);
-        const letter = query.charAt(0).toUpperCase() || 'U';
-        const createCard = document.createElement('div');
-        createCard.className = 'dialog-card';
-        createCard.onclick = () => openDirectMessageWith(query);
-        createCard.innerHTML = `
+      if (accounts.length === 0) {
+        listEl.innerHTML = '<div class="offers-empty-note">Аккаунт не найден — в поиске отображаются только существующие зарегистрированные аккаунты.</div>';
+        return;
+      }
+
+      const dmChats = getDmChats();
+
+      accounts.forEach(acc => {
+        const peerHandle = normalizeHandle(acc.username);
+        const pal = getAvatarPalette(peerHandle);
+        const letter = (acc.nickname || peerHandle.slice(1)).charAt(0).toUpperCase() || 'U';
+        const hasStar = isPremiumActive(acc);
+        const online = isHandleOnline(peerHandle);
+
+        const threadKey = myHandle ? getDmThreadKey(myHandle, peerHandle) : '';
+        const thread = threadKey ? dmChats[threadKey] : null;
+        const msgs = thread && Array.isArray(thread.messages) ? thread.messages : [];
+        const lastMsg = msgs[msgs.length - 1];
+
+        const previewText = lastMsg
+          ? `${lastMsg.senderNick}: ${lastMsg.text || (lastMsg.attachment?.type === 'video' ? '[Видео]' : '[Фото]')}`
+          : `Нажмите, чтобы открыть личку с ${acc.nickname} (${acc.username})`;
+        const timeText = lastMsg ? lastMsg.time : '';
+
+        const card = document.createElement('div');
+        card.className = 'dialog-card';
+        card.onclick = () => openDirectMessageByHandleOrNick(peerHandle);
+
+        card.innerHTML = `
           <div class="dialog-left">
             <span class="user-avatar-badge" style="background:${pal.bg};color:${pal.color};">${letter}</span>
             <div class="dialog-meta">
               <div class="dialog-name-row">
-                <span class="dialog-name">${escapeHtml(query)}</span>
-                <span class="dialog-status">• Новый диалог</span>
-              </div>
-              <div class="dialog-preview">Нажмите, чтобы открыть личку с пользователем «${escapeHtml(query)}»</div>
-            </div>
-          </div>
-          <div class="dialog-right">
-            <span class="pill-badge">Написать</span>
-          </div>
-        `;
-        listEl.appendChild(createCard);
-        return;
-      }
-
-      users.forEach(u => {
-        const msgs = u.thread ? u.thread.messages : [];
-        const lastMsg = msgs[msgs.length - 1];
-        const previewText = lastMsg
-          ? `${lastMsg.senderNick}: ${lastMsg.text || (lastMsg.attachment?.type === 'video' ? '[Видео]' : '[Фото]')}`
-          : 'Нажмите, чтобы открыть личную переписку';
-        const timeText = lastMsg ? lastMsg.time : '';
-        const unread = u.thread ? u.thread.unread : 0;
-
-        const card = document.createElement('div');
-        card.className = 'dialog-card';
-        card.onclick = () => openDirectMessageWith(u.nick);
-
-        card.innerHTML = `
-          <div class="dialog-left">
-            <span class="user-avatar-badge" style="background:${u.avatarBg};color:${u.avatarColor};">${u.avatarLetter}</span>
-            <div class="dialog-meta">
-              <div class="dialog-name-row">
-                <span class="dialog-name">${renderNickWithStarHtml(u.nick, u.hasPremiumStar, u.nick)}</span>
-                <span class="dialog-status">• ${escapeHtml(u.status)}</span>
+                <span class="dialog-name">${renderNickWithStarHtml(acc.nickname, hasStar, peerHandle)}</span>
+                <span class="dialog-handle">${escapeHtml(acc.username)}</span>
+                <span class="dialog-status ${online ? 'online' : 'offline'}">• ${online ? 'Онлайн' : 'Офлайн'}</span>
               </div>
               <div class="dialog-preview">${escapeHtml(previewText)}</div>
             </div>
           </div>
           <div class="dialog-right">
             <span class="dialog-time">${escapeHtml(timeText)}</span>
-            ${unread > 0 ? `<span class="unread-dot-badge">${unread}</span>` : ''}
+            <span class="pill-badge">Личка</span>
           </div>
         `;
         listEl.appendChild(card);
@@ -4127,7 +4076,7 @@
 
     function canCurrentUserPin() {
       if (!currentUserRecord) return false;
-      return isAllenduel(currentUserRecord.nickname) || isPremiumActive(currentUserRecord);
+      return isPremiumActive(currentUserRecord);
     }
 
     function pinMessageById(msgId) {
@@ -4168,7 +4117,6 @@
 
       document.getElementById('pinned-author-nick').textContent = `${pin.senderNick}:`;
       document.getElementById('pinned-message-body').textContent = pin.text;
-
       document.getElementById('unpin-btn').classList.toggle('hidden', !canCurrentUserPin());
 
       banner.classList.remove('hidden');
@@ -4178,9 +4126,12 @@
       const row = document.createElement('div');
       row.className = `msg-row ${isMine ? 'outgoing' : 'incoming'}`;
 
-      const liveHasStar = isMine
-        ? Boolean(currentUserRecord && isPremiumActive(currentUserRecord))
-        : Boolean(m.hasPremiumStar || isAllenduel(m.senderNick));
+      const senderAcc = m.senderHandle ? findAccountByHandleOrNick(m.senderHandle) : findAccountByHandleOrNick(m.senderNick);
+      const displayNick = senderAcc ? senderAcc.nickname : m.senderNick;
+      const senderHandle = senderAcc ? senderAcc.username : (m.senderHandle || '');
+
+      const liveHasStar = senderAcc ? isPremiumActive(senderAcc) : Boolean(m.hasPremiumStar);
+      const online = senderHandle ? isHandleOnline(senderHandle) : isMine;
 
       let mediaHtml = '';
       if (m.attachment) {
@@ -4207,17 +4158,20 @@
         ? `<button type="button" class="pin-action-btn" onclick="event.stopPropagation(); pinMessageById('${m.id}')">📌 Закрепить</button>`
         : '';
 
-      const dmHintBtnHtml = (!isMine)
-        ? `<button type="button" class="msg-mini-btn" onclick="event.stopPropagation(); openDirectMessageWith('${escapeAttr(m.senderNick)}')">✉ Личка</button>`
+      const dmHintBtnHtml = (!isMine && senderAcc)
+        ? `<button type="button" class="msg-mini-btn" onclick="event.stopPropagation(); openDirectMessageByHandleOrNick('${escapeAttr(senderHandle)}')">✉ Личка</button>`
         : '';
 
+      const presenceHtml = `<span class="msg-presence-pill ${online ? 'online' : 'offline'}">${online ? 'Онлайн' : 'Офлайн'}</span>`;
       const listSourceName = isGlobal ? 'global' : 'dm';
 
       row.innerHTML = `
-        <span class="msg-avatar" title="Открыть личку с ${escapeAttr(m.senderNick)}" style="background:${m.avatarBg};color:${m.avatarColor};">${m.senderAvatar}</span>
+        <span class="msg-avatar" title="Открыть личку с ${escapeAttr(displayNick)}" style="background:${m.avatarBg};color:${m.avatarColor};">${m.senderAvatar}</span>
         <div class="msg-content-wrap">
           <div class="msg-meta-header">
-            <span class="msg-author-nick" title="Открыть личку с ${escapeAttr(m.senderNick)}" onclick="event.stopPropagation(); openDirectMessageWith('${escapeAttr(m.senderNick)}')">${renderNickWithStarHtml(m.senderNick, liveHasStar, m.senderNick)}</span>
+            <span class="msg-author-nick" title="Открыть личку с ${escapeAttr(displayNick)}" onclick="event.stopPropagation(); openDirectMessageByHandleOrNick('${escapeAttr(senderHandle || displayNick)}')">${renderNickWithStarHtml(displayNick, liveHasStar, senderHandle || displayNick)}</span>
+            ${senderHandle ? `<span class="dialog-handle">${escapeHtml(senderHandle)}</span>` : ''}
+            ${presenceHtml}
             <button type="button" class="msg-mini-btn" onclick="event.stopPropagation(); triggerReplyFromUi('${m.id}', '${listSourceName}')">↩ Ответить</button>
             ${dmHintBtnHtml}
             ${pinBtnHtml}
@@ -4234,7 +4188,9 @@
       const avatarEl = row.querySelector('.msg-avatar');
       avatarEl.onclick = (e) => {
         e.stopPropagation();
-        openDirectMessageWith(m.senderNick);
+        if (senderAcc) {
+          openDirectMessageByHandleOrNick(senderHandle);
+        }
       };
 
       return row;
@@ -4243,9 +4199,9 @@
     function triggerReplyFromUi(msgId, listSourceName) {
       if (listSourceName === 'global') {
         setReplyToMessage(msgId, getGlobalMessages());
-      } else if (activeDmPeerNick) {
-        const chats = getDmChats();
-        const thread = chats[normalizeKey(activeDmPeerNick)];
+      } else if (activeDmPeerHandle && currentUserRecord) {
+        const threadKey = getDmThreadKey(currentUserRecord.username, activeDmPeerHandle);
+        const thread = getDmChats()[threadKey];
         if (thread) setReplyToMessage(msgId, thread.messages);
       }
     }
@@ -4253,52 +4209,61 @@
     function renderGlobalChat() {
       const box = document.getElementById('chat-messages');
       const msgs = getGlobalMessages();
-      const myKey = currentUserRecord ? normalizeKey(currentUserRecord.nickname) : '';
+      const myHandle = currentUserRecord ? normalizeHandle(currentUserRecord.username) : '';
+      const myNickKey = currentUserRecord ? normalizeKey(currentUserRecord.nickname) : '';
 
       box.innerHTML = '';
-      msgs.forEach(m => {
-        const isMine = myKey && normalizeKey(m.senderNick) === myKey;
-        box.appendChild(buildMessageRowElement(m, isMine, true));
-      });
-      appendLiveDraftBubble(box);
+      if (msgs.length === 0) {
+        box.innerHTML = '<div class="offers-empty-note" style="position:relative;z-index:2;text-align:center;padding:24px;">Общий чат пуст. Напишите первое сообщение — его увидят все пользователи.</div>';
+      } else {
+        msgs.forEach(m => {
+          const isMine = (myHandle && m.senderHandle && normalizeHandle(m.senderHandle) === myHandle) ||
+            (myNickKey && normalizeKey(m.senderNick) === myNickKey);
+          box.appendChild(buildMessageRowElement(m, isMine, true));
+        });
+      }
+      renderLiveDraftRowOnly();
       box.scrollTop = box.scrollHeight;
     }
 
     function renderDmChat() {
       const box = document.getElementById('chat-messages');
-      const chats = getDmChats();
-      const thread = activeDmPeerNick ? chats[normalizeKey(activeDmPeerNick)] : null;
-      const myKey = currentUserRecord ? normalizeKey(currentUserRecord.nickname) : '';
+      const myHandle = currentUserRecord ? normalizeHandle(currentUserRecord.username) : '';
+      const threadKey = (myHandle && activeDmPeerHandle) ? getDmThreadKey(myHandle, activeDmPeerHandle) : '';
+      const thread = threadKey ? getDmChats()[threadKey] : null;
 
       box.innerHTML = '';
       if (!thread || thread.messages.length === 0) {
         box.innerHTML = '<div class="offers-empty-note" style="position:relative;z-index:2;text-align:center;padding:24px;">Напишите первое сообщение в личном чате.</div>';
       } else {
         thread.messages.forEach(m => {
-          const isMine = myKey && normalizeKey(m.senderNick) === myKey;
+          const isMine = Boolean(myHandle && m.senderHandle && normalizeHandle(m.senderHandle) === myHandle);
           box.appendChild(buildMessageRowElement(m, isMine, false));
         });
       }
 
-      appendLiveDraftBubble(box);
+      renderLiveDraftRowOnly();
       box.scrollTop = box.scrollHeight;
     }
 
     function sendChatMessage() {
+      if (!currentUserRecord) return;
       const input = document.getElementById('chat-input');
       const text = input.value.trim();
       if (!text && !pendingAttachment) return;
 
-      const nick = currentUserRecord ? currentUserRecord.nickname : 'Player';
+      const nick = currentUserRecord.nickname;
+      const handle = currentUserRecord.username || '@user';
       const letter = nick.charAt(0).toUpperCase() || 'P';
-      const pal = getAvatarPalette(nick);
-      const hasStar = Boolean(currentUserRecord && isPremiumActive(currentUserRecord));
+      const pal = getAvatarPalette(handle);
+      const hasStar = isPremiumActive(currentUserRecord);
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
       const newMsg = {
         id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         senderNick: nick,
+        senderHandle: handle,
         senderAvatar: letter,
         avatarBg: pal.bg,
         avatarColor: pal.color,
@@ -4315,18 +4280,16 @@
       clearAttachment();
       clearReplyTarget();
 
-      if (currentChatMode === 'dm' && activeDmPeerNick) {
+      if (currentChatMode === 'dm' && activeDmPeerHandle) {
+        const peerAcc = findAccountByHandleOrNick(activeDmPeerHandle);
+        if (!peerAcc) return;
+        const thread = ensureDmThreadBetween(handle, peerAcc);
+        if (!thread) return;
         const chats = getDmChats();
-        const key = normalizeKey(activeDmPeerNick);
-        if (!chats[key]) ensureDmThread(activeDmPeerNick);
-        const updatedChats = getDmChats();
-        updatedChats[key].messages.push(newMsg);
-        saveDmChats(updatedChats);
+        chats[thread.threadKey].messages.push(newMsg);
+        saveDmChats(chats);
         renderDmChat();
         renderDialogsList();
-
-        const peerName = updatedChats[key].nick;
-        triggerPeerLiveTypingPreview(peerName, 'Принято! Отвечаю в личке.');
       } else {
         const msgs = getGlobalMessages();
         msgs.push(newMsg);
@@ -4349,12 +4312,13 @@
 
     function saveSettings() {
       if (!currentUserRecord) return;
+      const rawHandle = document.getElementById('settings-username').value.trim();
       const newNick = document.getElementById('settings-nickname').value.trim();
       const newCurrency = document.getElementById('settings-currency').value;
       const notice = document.getElementById('settings-notice');
 
-      if (!/^[a-zA-Zа-яА-ЯёЁ0-9_]{3,20}$/.test(newNick)) {
-        notice.textContent = 'Никнейм должен содержать от 3 до 20 символов (буквы, цифры и _).';
+      if (!isValidHandle(rawHandle)) {
+        notice.textContent = '@Юз должен содержать от 3 до 20 символов (латинские буквы, цифры и _).';
         notice.style.background = 'rgba(239, 68, 68, 0.14)';
         notice.style.borderColor = 'rgba(239, 68, 68, 0.45)';
         notice.style.color = '#fca5a5';
@@ -4362,8 +4326,31 @@
         return;
       }
 
+      const newHandle = normalizeHandle(rawHandle);
+      if (isHandleTaken(newHandle, currentUserRecord.key)) {
+        notice.textContent = `Этот @юз «${newHandle}» уже занят другим аккаунтом.`;
+        notice.style.background = 'rgba(239, 68, 68, 0.14)';
+        notice.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+        notice.style.color = '#fca5a5';
+        notice.classList.remove('hidden');
+        return;
+      }
+
+      if (!/^[a-zA-Zа-яА-ЯёЁ0-9_ ]{2,24}$/.test(newNick)) {
+        notice.textContent = 'Никнейм должен содержать от 2 до 24 символов.';
+        notice.style.background = 'rgba(239, 68, 68, 0.14)';
+        notice.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+        notice.style.color = '#fca5a5';
+        notice.classList.remove('hidden');
+        return;
+      }
+
+      const oldHandle = currentUserRecord.username;
+      setUserOnlineStatus(oldHandle, false);
+      currentUserRecord.username = newHandle;
       currentUserRecord.nickname = newNick;
       currentUserRecord.currency = newCurrency;
+      setUserOnlineStatus(newHandle, true);
 
       if (currentUserRecord.permanent && currentUserRecord.authType === 'gmail') {
         const gmailAccounts = getGmailAccounts();
@@ -4372,9 +4359,9 @@
       } else if (currentUserRecord.authType === 'nick') {
         const nickAccounts = getSessionNickAccounts();
         delete nickAccounts[currentUserRecord.key];
-        const newNickKey = normalizeKey(newNick);
-        currentUserRecord.key = newNickKey;
-        nickAccounts[newNickKey] = currentUserRecord;
+        const newKey = 'nick_' + normalizeKey(newHandle);
+        currentUserRecord.key = newKey;
+        nickAccounts[newKey] = currentUserRecord;
         persistSessionNickAccounts(nickAccounts);
       }
 
@@ -4486,6 +4473,7 @@
     function openApp(userRecord) {
       hideMessage();
       currentUserRecord = userRecord;
+      setUserOnlineStatus(userRecord.username, true);
       syncUserLabels(userRecord);
       updateRegTimeLabels();
       updateMusicButtonUi();
@@ -4516,8 +4504,12 @@
         timeUpdaterInterval = null;
       }
 
+      if (currentUserRecord && currentUserRecord.username) {
+        setUserOnlineStatus(currentUserRecord.username, false);
+      }
+
       const wasNickAccount = currentUserRecord && currentUserRecord.authType === 'nick';
-      const deletedNick = wasNickAccount ? currentUserRecord.nickname : '';
+      const deletedHandle = wasNickAccount ? currentUserRecord.username : '';
 
       if (wasNickAccount && currentUserRecord.key) {
         deleteSessionNickAccount(currentUserRecord.key);
@@ -4533,15 +4525,21 @@
         currentAuthMode = 'nick';
         switchAuthTab('login');
         showMessage(
-          `Вы вышли из аккаунта «${deletedNick}» (по нику). Аккаунт удалён — зайти по нему снова нельзя.`,
+          `Вы вышли из аккаунта «${deletedHandle}». Аккаунт удалён — он пропал из поиска и повторный вход по нему невозможен.`,
           'error'
         );
       } else {
         currentAuthMode = 'gmail';
         switchAuthTab('login');
-        showMessage('Вы вышли из Gmail-аккаунта. Аккаунт сохранён — войдите снова по Gmail и паролю.', 'success');
+        showMessage('Вы вышли из Gmail-аккаунта. Аккаунт сохранён (статус в чате: Офлайн).', 'success');
       }
     }
+
+    window.addEventListener('beforeunload', () => {
+      if (currentUserRecord && currentUserRecord.username) {
+        setUserOnlineStatus(currentUserRecord.username, false);
+      }
+    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -4755,4 +4753,4 @@
     }
   </script>
 </body>
-  </html>
+</html>
