@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DarkPay — Вход по нику, Telegram & Премиум Эмодзи, 3D-звезда</title>
+  <title>DarkPay — Вход по нику и Gmail, Поиск, Личка, 3D-звезда</title>
   <style>
     * {
       box-sizing: border-box;
@@ -104,11 +104,11 @@
       filter: blur(26px);
     }
 
-    /* ================= МАЛЕНЬКАЯ 3D-ЗВЕЗДА В КОНЦЕ НИКА ================= */
+    /* ================= 3D-ЗВЕЗДА В КОНЦЕ НИКА (БЕЗ ФОНА) ================= */
     .nick-with-star {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       vertical-align: middle;
     }
 
@@ -116,31 +116,27 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
-      padding: 0;
-      border: 1px solid rgba(251, 191, 36, 0.7);
-      border-radius: 7px;
-      background: radial-gradient(circle at 30% 30%, rgba(254, 240, 138, 0.32), rgba(245, 158, 11, 0.16));
+      padding: 0 2px;
+      margin: 0;
+      border: none;
+      background: transparent;
       cursor: pointer;
-      perspective: 180px;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
-      transition: transform 0.15s, box-shadow 0.15s;
+      perspective: 200px;
+      transition: transform 0.15s;
       vertical-align: middle;
       flex-shrink: 0;
     }
 
     .star-3d-btn:hover {
-      transform: scale(1.14);
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.85);
+      transform: scale(1.2);
     }
 
     .star-3d-glyph {
       display: inline-block;
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1;
       color: #fbbf24;
-      text-shadow: 0 0 8px rgba(251, 191, 36, 0.9), 1px 1px 0 #92400e;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.9), 1px 1px 0 #92400e;
       transform-style: preserve-3d;
       animation: star3dSpin 3.2s linear infinite;
     }
@@ -241,40 +237,6 @@
       color: #94a3b8;
       margin-bottom: 14px;
       line-height: 1.45;
-    }
-
-    /* ================= КНОПКА МУЗЫКИ В УГЛУ ================= */
-    .music-floating-btn {
-      position: fixed;
-      left: 20px;
-      bottom: 20px;
-      z-index: 80;
-      height: 42px;
-      padding: 0 16px;
-      border-radius: 21px;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      background: rgba(15, 20, 32, 0.88);
-      backdrop-filter: blur(10px);
-      color: #fde68a;
-      font-size: 13px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
-      transition: transform 0.15s, border-color 0.2s, background 0.2s;
-    }
-
-    .music-floating-btn:hover {
-      transform: translateY(-1px);
-      border-color: #f59e0b;
-      background: rgba(24, 32, 49, 0.95);
-    }
-
-    .music-floating-btn.playing {
-      border-color: #22c55e;
-      color: #bbf7d0;
     }
 
     /* ================= ЭКРАН ЗАГРУЗКИ ПРИ ВХОДЕ ================= */
@@ -1200,6 +1162,44 @@
       color: #f59e0b;
     }
 
+    /* ================= ПОИСК ПО НИКУ В СООБЩЕНИЯХ ================= */
+    .user-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: rgba(17, 22, 34, 0.92);
+      border: 1px solid #263248;
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .user-search-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-size: 15px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .search-open-dm-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      background: #f59e0b;
+      color: #090c12;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .search-open-dm-btn:hover {
+      filter: brightness(1.08);
+    }
+
     .dialogs-list {
       display: flex;
       flex-direction: column;
@@ -1249,6 +1249,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .dialog-name {
@@ -1485,6 +1486,7 @@
       font-size: 13px;
       font-weight: 800;
       color: #fbbf24;
+      cursor: pointer;
     }
 
     .msg-mini-btn {
@@ -1549,13 +1551,13 @@
     .live-draft-row {
       align-self: flex-end;
       flex-direction: row-reverse;
-      opacity: 0.94;
+      opacity: 0.96;
     }
 
     .live-draft-bubble {
-      background: rgba(245, 158, 11, 0.13);
-      border: 1px dashed rgba(251, 191, 36, 0.65);
-      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px dashed rgba(251, 191, 36, 0.7);
+      color: #fef3c7;
       padding: 10px 15px;
       border-radius: 14px;
       font-size: 15px;
@@ -1808,7 +1810,7 @@
       filter: brightness(1.08);
     }
 
-    /* ================= НАСТРОЙКИ, ЗНАЧОК ПРЕМИУМ И ТАРИФЫ ================= */
+    /* ================= НАСТРОЙКИ, МУЗЫКА, ЗНАЧОК ПРЕМИУМ И ТАРИФЫ ================= */
     .settings-card {
       background: rgba(17, 22, 34, 0.92);
       border: 1px solid #1e293b;
@@ -1818,6 +1820,35 @@
       flex-direction: column;
       gap: 18px;
       margin-bottom: 22px;
+    }
+
+    .music-settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(10, 14, 23, 0.85);
+      border: 1px solid #263248;
+      flex-wrap: wrap;
+    }
+
+    .music-toggle-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .music-toggle-btn.playing {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #bbf7d0;
     }
 
     .premium-badge-trigger-btn {
@@ -2045,18 +2076,12 @@
       .msg-media {
         max-width: 240px;
       }
-      .music-floating-btn {
-        left: 12px;
-        bottom: 12px;
-        padding: 0 12px;
-        font-size: 12px;
-      }
     }
   </style>
 </head>
 <body>
 
-  <!-- ПОЛНОЭКРАННЫЙ 3D-ХОЛСТ И ФОН -->
+  <!-- ПОЛНОЭКРАННАЯ 3D-СЦЕНА НА ВСЕМ ЭКРАНЕ -->
   <div class="pubg-bg">
     <div class="sky-glow"></div>
 
@@ -2129,23 +2154,17 @@
         </li>
         <li>
           <span>✦</span>
-          <div><b>Маленькая 3D-звезда в конце ника:</b> нельзя отключить вручную в настройках — исчезает только по завершении срока подписки.</div>
+          <div><b>3D-звезда в конце ника без фона:</b> нельзя отключить вручную в настройках — исчезает только по завершении срока подписки.</div>
         </li>
       </ul>
 
       <div class="star-lock-note">
-        Звезда закреплена за подпиской и не убирается кнопкой «отключить», пока активен оплаченный или тестовый период.
+        Звезда закреплена за подпиской и не убирается вручную, пока активен оплаченный или тестовый период.
       </div>
 
       <button type="button" class="submit-btn" style="width:100%;" onclick="closeStarModal()">Понятно</button>
     </div>
   </div>
-
-  <!-- КНОПКА НЕЖНОЙ МУЗЫКИ В СТИЛЕ ПАБГ -->
-  <button type="button" id="music-toggle-btn" class="music-floating-btn" onclick="toggleAmbientMusic()">
-    <span id="music-icon">🎵</span>
-    <span id="music-label">Музыка PUBG: Выкл</span>
-  </button>
 
   <!-- ЭКРАН ЗАГРУЗКИ ПРИ ВХОДЕ -->
   <div id="loading-screen" class="loading-screen hidden">
@@ -2184,15 +2203,15 @@
       </div>
 
       <div id="mode-info-box" class="mode-info-box gmail-info">
-        <b>Gmail-аккаунт сохраняется навсегда:</b> после создания придёт код подтверждения на почту, а при выходе аккаунт останется в базе.
+        <b>Gmail-аккаунт сохраняется навсегда:</b> отправляет код подтверждения на почту, а при выходе аккаунт остаётся в базе.
       </div>
 
       <div id="inbox-sim-box" class="inbox-sim-box hidden">
         <div class="inbox-sim-top">
-          <span>📩 Письмо отправлено на <span id="sim-target-gmail"></span></span>
+          <span>📩 Код для <span id="sim-target-gmail"></span></span>
           <button type="button" class="fill-code-btn" onclick="autofillVerificationCode()">Подставить код</button>
         </div>
-        <div>Подтверждение по коду для аккаунта <b>DARKPAY</b>:</div>
+        <div id="mail-delivery-status">Подтверждение по коду для аккаунта <b>DARKPAY</b>:</div>
         <div class="code-pill" id="sim-code-value">000000</div>
       </div>
 
@@ -2429,11 +2448,17 @@
         </div>
       </section>
 
-      <!-- ВКЛАДКА 2: СООБЩЕНИЯ -->
+      <!-- ВКЛАДКА 2: СООБЩЕНИЯ + ПОИСК ПО НИКУ -->
       <section id="view-messages" class="subpage-view hidden">
         <div class="subpage-title-row">
           <h1 class="subpage-title">Сообщения</h1>
           <button type="button" class="back-profile-btn" onclick="navigateTo('profile')">← В профиль</button>
+        </div>
+
+        <div class="user-search-bar">
+          <span>🔍</span>
+          <input type="text" id="user-search-input" placeholder="Поиск пользователя по нику..." oninput="handleUserSearchInput()" onkeydown="if(event.key==='Enter') openSearchedOrFirstUserDm()">
+          <button type="button" class="search-open-dm-btn" onclick="openSearchedOrFirstUserDm()">Открыть личку</button>
         </div>
 
         <div class="dialogs-list" id="dialogs-list"></div>
@@ -2447,7 +2472,7 @@
               <span class="user-avatar-badge" id="chat-header-avatar" style="width:44px;height:44px;font-size:17px;background:linear-gradient(135deg,#dc2626,#7f1d1d);color:#fff;">☠</span>
               <div>
                 <div class="chat-peer-name" id="chat-header-name">Общий чат DarkPay</div>
-                <div class="chat-peer-status" id="chat-header-status">Нажмите на сообщение — ответить • На аватарку — личка</div>
+                <div class="chat-peer-status" id="chat-header-status">Видно кто и что пишет • На аватарку — личка</div>
               </div>
             </div>
 
@@ -2511,7 +2536,7 @@
         </div>
       </section>
 
-      <!-- ВКЛАДКА 4: НАСТРОЙКИ, ЗНАЧОК ПРЕМИУМ И ТАРИФЫ -->
+      <!-- ВКЛАДКА 4: НАСТРОЙКИ, МУЗЫКА, ЗНАЧОК ПРЕМИУМ И ТАРИФЫ -->
       <section id="view-settings" class="subpage-view hidden">
         <div class="subpage-title-row">
           <h1 class="subpage-title">Настройки</h1>
@@ -2531,6 +2556,16 @@
 
         <div class="settings-card">
           <div id="settings-notice" class="settings-notice hidden"></div>
+
+          <div class="music-settings-row">
+            <div>
+              <div style="font-weight:800;color:#f8fafc;">🎵 Фоновая музыка PUBG</div>
+              <div style="font-size:13px;color:#94a3b8;margin-top:2px;">Включается и выключается только здесь, в настройках</div>
+            </div>
+            <button type="button" id="settings-music-btn" class="music-toggle-btn" onclick="toggleAmbientMusic()">
+              Музыка: Выкл
+            </button>
+          </div>
 
           <div class="input-group">
             <label for="settings-nickname">Никнейм аккаунта</label>
@@ -2553,7 +2588,7 @@
         <div id="premium-plans-section" class="premium-shop-card">
           <div class="premium-shop-title">✦ Тарифы DarkPay Premium и 3D-звезда</div>
           <div class="premium-shop-desc">
-            Купите тариф, чтобы получить маленькую <b>3D-звезду в конце ника</b>. Убрать её вручную нельзя — она пропадёт только по окончании срока подписки. Нажатие на звезду показывает длительность и возможности: <b>отправку премиум-эмодзи</b> и <b>закрепление сообщений</b>.
+            Купите тариф, чтобы получить маленькую <b>3D-звезду в конце ника</b> (без фона). Убрать её вручную нельзя — она пропадёт только по окончании срока подписки. Нажатие на звезду показывает длительность и возможности: <b>отправку премиум-эмодзи</b> и <b>закрепление сообщений</b>.
           </div>
 
           <div id="active-premium-status" class="active-sub-panel hidden" style="margin-bottom:16px;">
@@ -2607,9 +2642,17 @@
   <script>
     const GMAIL_ACCOUNTS_STORAGE_KEY = 'darkpay_gmail_accounts_v3';
     const SESSION_NICK_ACCOUNTS_KEY = 'darkpay_session_nick_accounts_v1';
-    const GLOBAL_CHAT_STORAGE_KEY = 'darkpay_global_chat_v7';
-    const PINNED_MSG_STORAGE_KEY = 'darkpay_pinned_msg_v7';
-    const DM_CHATS_STORAGE_KEY = 'darkpay_dm_chats_v6';
+    const GLOBAL_CHAT_STORAGE_KEY = 'darkpay_global_chat_v8';
+    const PINNED_MSG_STORAGE_KEY = 'darkpay_pinned_msg_v8';
+    const DM_CHATS_STORAGE_KEY = 'darkpay_dm_chats_v7';
+
+    // Настройки EmailJS для отправки кода на реальный Gmail:
+    // Впишите свои ключи из https://dashboard.emailjs.com/
+    const EMAILJS_CONFIG = {
+      publicKey: '',
+      serviceId: '',
+      templateId: ''
+    };
 
     const STANDARD_EMOJIS = [
       '😀', '😂', '🤣', '😍', '🤩', '😎', '🥳', '🤔',
@@ -2635,8 +2678,10 @@
     let activeDmPeerNick = null;
     let currentDraftText = '';
     let isEmojiPickerOpen = false;
+    let peerTypingTimer = null;
+    let peerTypingState = null;
 
-    // Нежная музыка в стиле лобби PUBG через Web Audio API
+    // Нежная музыка в стиле лобби PUBG через Web Audio API (управление только в настройках)
     let audioCtx = null;
     let musicInterval = null;
     let isMusicPlaying = false;
@@ -2730,19 +2775,14 @@
     }
 
     function updateMusicButtonUi() {
-      const btn = document.getElementById('music-toggle-btn');
-      const icon = document.getElementById('music-icon');
-      const label = document.getElementById('music-label');
-      if (!btn || !icon || !label) return;
-
+      const btn = document.getElementById('settings-music-btn');
+      if (!btn) return;
       if (isMusicPlaying) {
         btn.classList.add('playing');
-        icon.textContent = '🎶';
-        label.textContent = 'Музыка PUBG: Вкл';
+        btn.textContent = '🎶 Музыка: Вкл';
       } else {
         btn.classList.remove('playing');
-        icon.textContent = '🎵';
-        label.textContent = 'Музыка PUBG: Выкл';
+        btn.textContent = '🎵 Музыка: Выкл';
       }
     }
 
@@ -2887,7 +2927,6 @@
       return normalizeKey(nick) === 'allenduel';
     }
 
-    // Аккаунты по нику: хранятся до выхода и удаляются при нажатии «Выйти»
     function getSessionNickAccounts() {
       let parsed = {};
       try {
@@ -2921,7 +2960,6 @@
       updateAccountsCounter();
     }
 
-    // Проверка активности подписки (автоматически снимает звезду, когда время вышло)
     function isPremiumActive(record) {
       if (!record || !record.premium) return false;
       if (!record.premium.expiresAt) return false;
@@ -2941,12 +2979,8 @@
       const mins = Math.floor((totalSec % 3600) / 60);
       const secs = totalSec % 60;
 
-      if (days > 0) {
-        return `${days} д. ${hours} ч. ${mins} мин.`;
-      }
-      if (hours > 0) {
-        return `${hours} ч. ${mins} мин. ${secs} сек.`;
-      }
+      if (days > 0) return `${days} д. ${hours} ч. ${mins} мин.`;
+      if (hours > 0) return `${hours} ч. ${mins} мин. ${secs} сек.`;
       return `${mins} мин. ${secs} сек.`;
     }
 
@@ -2963,7 +2997,6 @@
       }
     }
 
-    // Рендер никнейма с маленькой 3D-звездой в конце, если подписка активна
     function renderNickWithStarHtml(nick, hasStar, nickForModal) {
       const safeNick = escapeHtml(nick);
       if (!hasStar) {
@@ -3273,7 +3306,7 @@
         btnNick.classList.remove('active');
 
         infoBox.className = 'mode-info-box gmail-info';
-        infoBox.innerHTML = '<b>Gmail-аккаунт сохраняется навсегда:</b> после создания придёт код подтверждения на почту, а при выходе аккаунт останется в базе.';
+        infoBox.innerHTML = '<b>Gmail-аккаунт сохраняется навсегда:</b> отправляет код на Gmail (через EmailJS при заполненных ключах) и остаётся после выхода.';
 
         regGmailGroup.classList.remove('hidden');
         loginGmailGroup.classList.remove('hidden');
@@ -3323,7 +3356,47 @@
       return String(Math.floor(100000 + Math.random() * 900000));
     }
 
-    function handleRegister() {
+    async function dispatchVerificationCodeToGmail(targetGmail, code, nickname) {
+      const statusEl = document.getElementById('mail-delivery-status');
+      const hasEmailJsKeys = Boolean(
+        EMAILJS_CONFIG.publicKey && EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId
+      );
+
+      if (hasEmailJsKeys) {
+        try {
+          const resp = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              lib_version: '4.4.1',
+              user_id: EMAILJS_CONFIG.publicKey,
+              service_id: EMAILJS_CONFIG.serviceId,
+              template_id: EMAILJS_CONFIG.templateId,
+              template_params: {
+                to_email: targetGmail,
+                nickname: nickname,
+                code: code
+              }
+            })
+          });
+          if (resp.ok) {
+            if (statusEl) {
+              statusEl.innerHTML = `✅ Письмо с кодом отправлено на реальный ящик <b>${escapeHtml(targetGmail)}</b> (проверьте «Входящие» и «Спам»):`;
+            }
+            return { sentReal: true };
+          }
+        } catch (err) {
+          // Если сеть/ключи не прошли — покажем локальный код подтверждения ниже
+        }
+      }
+
+      if (statusEl) {
+        statusEl.innerHTML = `Код для <b>${escapeHtml(targetGmail)}</b> (для реальной отправки на почту впишите ключи EmailJS в <code>EMAILJS_CONFIG</code>):`;
+      }
+      return { sentReal: false };
+    }
+
+    async function handleRegister() {
       const nickname = document.getElementById('reg-nickname').value.trim();
       const password = document.getElementById('reg-password').value;
       const confirmPassword = document.getElementById('reg-password-confirm').value;
@@ -3372,7 +3445,13 @@
         document.getElementById('verify-code-input').value = '';
 
         switchAuthTab('verify');
-        showMessage(`Код подтверждения отправлен на ${gmailRaw}. Введите код ниже.`, 'success');
+        const res = await dispatchVerificationCodeToGmail(gmailRaw, code, nickname);
+        showMessage(
+          res.sentReal
+            ? `Код отправлен на ${gmailRaw}. Введите 6 цифр из письма.`
+            : `Код сформирован для ${gmailRaw}. Введите код ниже или нажмите «Подставить код».`,
+          'success'
+        );
       } else {
         const nickKey = normalizeKey(nickname);
         const nickAccounts = getSessionNickAccounts();
@@ -3413,11 +3492,16 @@
       document.getElementById('verify-code-input').value = pendingGmailRegistration.code;
     }
 
-    function resendVerificationCode() {
+    async function resendVerificationCode() {
       if (!pendingGmailRegistration) return;
       const newCode = generateSixDigitCode();
       pendingGmailRegistration.code = newCode;
       document.getElementById('sim-code-value').textContent = newCode;
+      await dispatchVerificationCodeToGmail(
+        pendingGmailRegistration.gmail,
+        newCode,
+        pendingGmailRegistration.nickname
+      );
       showMessage(`Новый код отправлен на ${pendingGmailRegistration.gmail}.`, 'success');
     }
 
@@ -3604,6 +3688,7 @@
         }
       } else if (section === 'settings') {
         document.getElementById('settings-notice').classList.add('hidden');
+        updateMusicButtonUi();
         renderPremiumSettingsUi();
       }
     }
@@ -3680,15 +3765,21 @@
       const myNick = currentUserRecord ? currentUserRecord.nickname : 'Вы';
       const trimmed = currentDraftText.trim();
 
+      if (peerTypingState && peerTypingState.text) {
+        statusEl.textContent = `✍️ ${peerTypingState.nick} пишет: «${peerTypingState.text}»`;
+        statusEl.style.color = '#38bdf8';
+        return;
+      }
+
       if (trimmed.length > 0) {
-        statusEl.textContent = `✍️ ${myNick} печатает: «${trimmed}»`;
+        statusEl.textContent = `✍️ ${myNick} пишет: «${trimmed}»`;
         statusEl.style.color = '#fbbf24';
         return;
       }
 
       statusEl.style.color = '#22c55e';
       if (currentChatMode === 'dm' && activeDmPeerNick) {
-        statusEl.textContent = `Личная переписка с ${activeDmPeerNick} • Онлайн`;
+        statusEl.textContent = `Личная переписка с ${activeDmPeerNick} • Видно что пишут`;
       } else {
         statusEl.textContent = 'Нажмите на сообщение — ответить • На аватарку — личка';
       }
@@ -3704,7 +3795,57 @@
       }
     }
 
+    function triggerPeerLiveTypingPreview(peerNick, fullReplyText) {
+      if (peerTypingTimer) clearTimeout(peerTypingTimer);
+      const pal = getAvatarPalette(peerNick);
+      let idx = 1;
+
+      peerTypingTimer = setInterval(() => {
+        const sliceText = fullReplyText.slice(0, idx);
+        peerTypingState = {
+          nick: peerNick,
+          letter: peerNick.charAt(0).toUpperCase() || 'U',
+          bg: pal.bg,
+          color: pal.color,
+          text: sliceText
+        };
+        updateHeaderTypingStatus();
+        if (currentChatMode === 'dm' && activeDmPeerNick) renderDmChat();
+        else renderGlobalChat();
+
+        idx += 2;
+        if (idx > fullReplyText.length) {
+          clearInterval(peerTypingTimer);
+          peerTypingTimer = null;
+          setTimeout(() => {
+            peerTypingState = null;
+            updateHeaderTypingStatus();
+            if (currentChatMode === 'dm' && activeDmPeerNick) renderDmChat();
+            else renderGlobalChat();
+          }, 420);
+        }
+      }, 65);
+    }
+
     function appendLiveDraftBubble(box) {
+      if (peerTypingState && peerTypingState.text) {
+        const peerRow = document.createElement('div');
+        peerRow.className = 'msg-row incoming';
+        peerRow.innerHTML = `
+          <span class="msg-avatar" style="background:${peerTypingState.bg};color:${peerTypingState.color};cursor:default;">${peerTypingState.letter}</span>
+          <div class="msg-content-wrap">
+            <div class="msg-meta-header">
+              <span class="msg-author-nick" style="color:#38bdf8;">${escapeHtml(peerTypingState.nick)} пишет...</span>
+            </div>
+            <div class="live-draft-bubble" style="border-color:rgba(56,189,248,0.65);background:rgba(14,165,233,0.14);color:#e0f2fe;">
+              <span class="typing-dots"><span></span><span></span><span></span></span>
+              <span>${escapeHtml(peerTypingState.text)}</span>
+            </div>
+          </div>
+        `;
+        box.appendChild(peerRow);
+      }
+
       const trimmed = currentDraftText.trim();
       if (!trimmed) return;
 
@@ -3718,7 +3859,7 @@
         <span class="msg-avatar" style="background:${pal.bg};color:${pal.color};cursor:default;">${letter}</span>
         <div class="msg-content-wrap">
           <div class="msg-meta-header" style="justify-content:flex-end;">
-            <span class="msg-author-nick">${escapeHtml(myNick)} печатает...</span>
+            <span class="msg-author-nick">${escapeHtml(myNick)} пишет...</span>
           </div>
           <div class="live-draft-bubble">
             <span class="typing-dots"><span></span><span></span><span></span></span>
@@ -3790,44 +3931,147 @@
       handleTypingInput();
     }
 
-    function renderDialogsList() {
-      const listEl = document.getElementById('dialogs-list');
-      listEl.innerHTML = '';
+    function collectKnownUsersForSearch() {
+      const map = new Map();
 
-      const chats = getDmChats();
-      const threads = Object.values(chats);
-      updateMessagesBadgeCount();
+      Object.values(getDmChats()).forEach(t => {
+        if (t && t.nick) {
+          map.set(normalizeKey(t.nick), {
+            nick: t.nick,
+            avatarLetter: t.avatarLetter || t.nick.charAt(0).toUpperCase(),
+            avatarBg: t.avatarBg || getAvatarPalette(t.nick).bg,
+            avatarColor: t.avatarColor || getAvatarPalette(t.nick).color,
+            hasPremiumStar: Boolean(t.hasPremiumStar || isAllenduel(t.nick)),
+            status: t.status || 'В сети',
+            thread: t
+          });
+        }
+      });
 
-      if (threads.length === 0) {
-        listEl.innerHTML = '<div class="offers-empty-note">Личных сообщений пока нет. Нажмите на аватарку любого игрока в общем чате, чтобы написать ему.</div>';
+      getGlobalMessages().forEach(m => {
+        if (m && m.senderNick) {
+          const key = normalizeKey(m.senderNick);
+          if (!map.has(key)) {
+            map.set(key, {
+              nick: m.senderNick,
+              avatarLetter: m.senderAvatar || m.senderNick.charAt(0).toUpperCase(),
+              avatarBg: m.avatarBg || getAvatarPalette(m.senderNick).bg,
+              avatarColor: m.avatarColor || getAvatarPalette(m.senderNick).color,
+              hasPremiumStar: Boolean(m.hasPremiumStar || isAllenduel(m.senderNick)),
+              status: 'В чате',
+              thread: null
+            });
+          }
+        }
+      });
+
+      Object.values(getGmailAccounts()).forEach(acc => {
+        if (acc && acc.nickname) {
+          const key = normalizeKey(acc.nickname);
+          if (!map.has(key)) {
+            const pal = getAvatarPalette(acc.nickname);
+            map.set(key, {
+              nick: acc.nickname,
+              avatarLetter: acc.nickname.charAt(0).toUpperCase(),
+              avatarBg: pal.bg,
+              avatarColor: pal.color,
+              hasPremiumStar: isPremiumActive(acc),
+              status: 'Зарегистрирован',
+              thread: null
+            });
+          }
+        }
+      });
+
+      return Array.from(map.values());
+    }
+
+    function handleUserSearchInput() {
+      renderDialogsList();
+    }
+
+    function openSearchedOrFirstUserDm() {
+      const input = document.getElementById('user-search-input');
+      const query = input ? input.value.trim() : '';
+      if (!query) {
+        const first = collectKnownUsersForSearch()[0];
+        if (first) openDirectMessageWith(first.nick);
         return;
       }
 
-      threads.forEach(thread => {
-        const lastMsg = thread.messages[thread.messages.length - 1];
+      const matches = collectKnownUsersForSearch().filter(u =>
+        normalizeKey(u.nick).includes(normalizeKey(query))
+      );
+
+      const targetNick = matches.length > 0 ? matches[0].nick : query;
+      openDirectMessageWith(targetNick);
+    }
+
+    function renderDialogsList() {
+      const listEl = document.getElementById('dialogs-list');
+      listEl.innerHTML = '';
+      updateMessagesBadgeCount();
+
+      const searchInput = document.getElementById('user-search-input');
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+      const users = collectKnownUsersForSearch().filter(u => {
+        if (!query) return true;
+        return normalizeKey(u.nick).includes(query);
+      });
+
+      if (users.length === 0 && query) {
+        const pal = getAvatarPalette(query);
+        const letter = query.charAt(0).toUpperCase() || 'U';
+        const createCard = document.createElement('div');
+        createCard.className = 'dialog-card';
+        createCard.onclick = () => openDirectMessageWith(query);
+        createCard.innerHTML = `
+          <div class="dialog-left">
+            <span class="user-avatar-badge" style="background:${pal.bg};color:${pal.color};">${letter}</span>
+            <div class="dialog-meta">
+              <div class="dialog-name-row">
+                <span class="dialog-name">${escapeHtml(query)}</span>
+                <span class="dialog-status">• Новый диалог</span>
+              </div>
+              <div class="dialog-preview">Нажмите, чтобы открыть личку с пользователем «${escapeHtml(query)}»</div>
+            </div>
+          </div>
+          <div class="dialog-right">
+            <span class="pill-badge">Написать</span>
+          </div>
+        `;
+        listEl.appendChild(createCard);
+        return;
+      }
+
+      users.forEach(u => {
+        const msgs = u.thread ? u.thread.messages : [];
+        const lastMsg = msgs[msgs.length - 1];
         const previewText = lastMsg
           ? `${lastMsg.senderNick}: ${lastMsg.text || (lastMsg.attachment?.type === 'video' ? '[Видео]' : '[Фото]')}`
-          : 'Нажмите, чтобы начать переписку';
+          : 'Нажмите, чтобы открыть личную переписку';
         const timeText = lastMsg ? lastMsg.time : '';
+        const unread = u.thread ? u.thread.unread : 0;
 
         const card = document.createElement('div');
         card.className = 'dialog-card';
-        card.onclick = () => openDirectMessageWith(thread.nick);
+        card.onclick = () => openDirectMessageWith(u.nick);
 
         card.innerHTML = `
           <div class="dialog-left">
-            <span class="user-avatar-badge" style="background:${thread.avatarBg};color:${thread.avatarColor};">${thread.avatarLetter}</span>
+            <span class="user-avatar-badge" style="background:${u.avatarBg};color:${u.avatarColor};">${u.avatarLetter}</span>
             <div class="dialog-meta">
               <div class="dialog-name-row">
-                <span class="dialog-name">${renderNickWithStarHtml(thread.nick, Boolean(thread.hasPremiumStar), thread.nick)}</span>
-                <span class="dialog-status">• ${escapeHtml(thread.status)}</span>
+                <span class="dialog-name">${renderNickWithStarHtml(u.nick, u.hasPremiumStar, u.nick)}</span>
+                <span class="dialog-status">• ${escapeHtml(u.status)}</span>
               </div>
               <div class="dialog-preview">${escapeHtml(previewText)}</div>
             </div>
           </div>
           <div class="dialog-right">
             <span class="dialog-time">${escapeHtml(timeText)}</span>
-            ${thread.unread > 0 ? `<span class="unread-dot-badge">${thread.unread}</span>` : ''}
+            ${unread > 0 ? `<span class="unread-dot-badge">${unread}</span>` : ''}
           </div>
         `;
         listEl.appendChild(card);
@@ -3963,17 +4207,17 @@
         ? `<button type="button" class="pin-action-btn" onclick="event.stopPropagation(); pinMessageById('${m.id}')">📌 Закрепить</button>`
         : '';
 
-      const dmHintBtnHtml = (!isMine && isGlobal)
+      const dmHintBtnHtml = (!isMine)
         ? `<button type="button" class="msg-mini-btn" onclick="event.stopPropagation(); openDirectMessageWith('${escapeAttr(m.senderNick)}')">✉ Личка</button>`
         : '';
 
       const listSourceName = isGlobal ? 'global' : 'dm';
 
       row.innerHTML = `
-        <span class="msg-avatar" title="Написать лично ${escapeAttr(m.senderNick)}" style="background:${m.avatarBg};color:${m.avatarColor};">${m.senderAvatar}</span>
+        <span class="msg-avatar" title="Открыть личку с ${escapeAttr(m.senderNick)}" style="background:${m.avatarBg};color:${m.avatarColor};">${m.senderAvatar}</span>
         <div class="msg-content-wrap">
           <div class="msg-meta-header">
-            <span class="msg-author-nick">${renderNickWithStarHtml(m.senderNick, liveHasStar, m.senderNick)}</span>
+            <span class="msg-author-nick" title="Открыть личку с ${escapeAttr(m.senderNick)}" onclick="event.stopPropagation(); openDirectMessageWith('${escapeAttr(m.senderNick)}')">${renderNickWithStarHtml(m.senderNick, liveHasStar, m.senderNick)}</span>
             <button type="button" class="msg-mini-btn" onclick="event.stopPropagation(); triggerReplyFromUi('${m.id}', '${listSourceName}')">↩ Ответить</button>
             ${dmHintBtnHtml}
             ${pinBtnHtml}
@@ -4080,6 +4324,9 @@
         saveDmChats(updatedChats);
         renderDmChat();
         renderDialogsList();
+
+        const peerName = updatedChats[key].nick;
+        triggerPeerLiveTypingPreview(peerName, 'Принято! Отвечаю в личке.');
       } else {
         const msgs = getGlobalMessages();
         msgs.push(newMsg);
@@ -4241,6 +4488,7 @@
       currentUserRecord = userRecord;
       syncUserLabels(userRecord);
       updateRegTimeLabels();
+      updateMusicButtonUi();
       renderRatingBreakdown(userRecord.rating || 0, userRecord.reviewsCount || 0);
       renderDialogsList();
       renderEmojiPicker();
@@ -4271,7 +4519,6 @@
       const wasNickAccount = currentUserRecord && currentUserRecord.authType === 'nick';
       const deletedNick = wasNickAccount ? currentUserRecord.nickname : '';
 
-      // При входе по нику аккаунт удаляется при выходе и повторный вход по нему невозможен
       if (wasNickAccount && currentUserRecord.key) {
         deleteSessionNickAccount(currentUserRecord.key);
       }
